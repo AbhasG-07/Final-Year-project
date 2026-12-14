@@ -400,6 +400,7 @@ def evaluate(inputs: RuleInputs) -> ModuleResult:
         order += 1
 
     if "embossed" in finishes:
+        emboss_applicability = "conditional" if inputs.thermoplastic_declared else "withheld"
         chain.append(
             _step(
                 order,
@@ -408,20 +409,31 @@ def evaluate(inputs: RuleInputs) -> ModuleResult:
                 "Creates a raised/impressed relief. A durable emboss normally requires a thermoplastic fibre "
                 "or a resin system; otherwise the effect is temporary.",
                 "FIN-010",
-                applicability="conditional",
+                applicability=emboss_applicability,
                 condition="Thermoplastic or resin-treated fabric confirmed.",
             )
         )
+        if inputs.thermoplastic_declared:
+            emboss_rec = (
+                "Confirm the thermoplastic component and the emboss pattern before releasing a heat/pressure "
+                "trial; a durable relief is plausible but not guaranteed."
+            )
+            emboss_missing = ["Resin compatibility and emboss durability target."]
+        else:
+            emboss_rec = (
+                "Embossing is withheld: no thermoplastic fibre is confirmed. Confirm a thermoplastic component "
+                "or a resin system before promising a durable relief; otherwise treat it as temporary."
+            )
+            emboss_missing = ["Thermoplastic content or resin compatibility."]
         result.add(
             _trace(
                 "FIN-010",
                 "Embossing requires a settable surface",
-                "Confirm a thermoplastic component or resin system before promising a durable embossed "
-                "relief; otherwise treat the effect as temporary.",
-                "Embossing is a heat/pressure relief process. Without a settable polymer, the relief relaxes "
-                "on washing or wear.",
+                emboss_rec,
+                "Embossing is a heat/pressure relief process. Without a settable polymer or resin, the relief "
+                "relaxes on washing or wear.",
                 source="Marsh, An Introduction to Textile Finishing",
-                missing=["Thermoplastic content or resin compatibility."],
+                missing=emboss_missing,
                 review=True,
                 category="constraint",
             )
@@ -461,7 +473,7 @@ def evaluate(inputs: RuleInputs) -> ModuleResult:
         _step(
             order,
             "chemical_finishing",
-            "Chemical finishing (conditional)",
+            "Chemical finishing",
             "Softener, repellency, anti-pilling, or other functional finish only if the intended use requires "
             "it and the chemistry is compatible with the confirmed fibre.",
             "FIN-012",

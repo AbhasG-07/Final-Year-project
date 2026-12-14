@@ -1,0 +1,15 @@
+services:
+  fabricspec:
+    build: .
+    env_file:
+      - .env
+    environment:
+      FABRICSPEC_DATA_DIR: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      - fabricspec_data:/data
+    restart: unless-stopped
+
+volumes:
+  fabricspec_data:

@@ -6,16 +6,20 @@ import {
   CircleAlert,
   Cloud,
   Code2,
+  Copy,
   Cpu,
   Database,
+  Download,
   ExternalLink,
   Eye,
   FlaskConical,
   Image as ImageIcon,
   KeyRound,
+  QrCode,
   Layers,
   ScanLine,
   ShieldCheck,
+  Smartphone,
   Terminal,
   X,
 } from "lucide-react";
@@ -99,6 +103,8 @@ function StatusRow({ label, value, ok = true }: { label: string; value: React.Re
 export default function SystemPage() {
   const { config, provider, loading, refresh } = useApp();
   const [showKey, setShowKey] = useState(false);
+  const [shareUrl, setShareUrl] = useState(() => window.location.origin);
+  const [copied, setCopied] = useState(false);
 
   return (
     <div className="shell py-8 lg:py-10">
@@ -196,6 +202,76 @@ FABRICSPEC_REPORT_LLM_ENABLED=true`}
           </div>
         </section>
       </div>
+
+      <section className="panel mb-5 overflow-hidden">
+        <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="p-5">
+            <div className="flex items-center gap-2">
+              <Smartphone size={15} className="text-lilac-deep" />
+              <h2 className="text-[13px] font-extrabold">Open on a phone / judge QR</h2>
+            </div>
+            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+              Put this QR on your slide. On a hosted deployment it opens the live app on a phone;
+              uploads and reports work in the mobile browser. Use the public HTTPS URL, not
+              <code className="mx-1 rounded bg-paper px-1 font-mono text-[10px]">localhost</code>.
+            </p>
+            <label className="label mt-4" htmlFor="share-url">Public URL</label>
+            <input
+              id="share-url"
+              className="input"
+              value={shareUrl}
+              onChange={(event) => {
+                setShareUrl(event.target.value);
+                setCopied(false);
+              }}
+              placeholder="https://your-deployment.example.com"
+            />
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-secondary !text-[10.5px]"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    setCopied(true);
+                  } catch {
+                    setCopied(false);
+                  }
+                }}
+              >
+                {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "Copied" : "Copy URL"}
+              </button>
+              <a
+                href={`/api/qr?url=${encodeURIComponent(shareUrl)}`}
+                download="fabricspec-qr.png"
+                className="btn-secondary !text-[10.5px]"
+              >
+                <Download size={12} /> Download QR
+              </a>
+            </div>
+            <p className="mt-2 text-[10px] leading-relaxed text-faint">
+              Local demo alternative: run the backend on <code className="font-mono">0.0.0.0:8000</code>,
+              find the laptop's LAN IP, and use <code className="font-mono">http://192.168.x.x:8000</code>.
+              No camera API is used, so HTTP is sufficient for file uploads.
+            </p>
+          </div>
+          <div className="flex flex-col items-center justify-center border-t border-line bg-paper/50 p-5 lg:border-l lg:border-t-0">
+            <div className="relative rounded-2xl border border-line bg-surface p-3 shadow-card">
+              <img
+                src={`/api/qr?url=${encodeURIComponent(shareUrl)}`}
+                alt="QR code for the FabricSpec deployment"
+                className="h-40 w-40"
+              />
+              <span className="absolute -right-2 -top-2 grid h-8 w-8 place-items-center rounded-full bg-lilac-deep text-white">
+                <QrCode size={15} />
+              </span>
+            </div>
+            <p className="mt-3 max-w-[220px] text-center text-[10px] leading-relaxed text-faint">
+              Scan to open FabricSpec. The QR is generated locally by the backend; the URL is not fetched.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="panel mb-5 overflow-hidden">
         <div className="border-b border-line px-5 py-4">

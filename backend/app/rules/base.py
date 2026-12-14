@@ -68,7 +68,7 @@ class RuleInputs(BaseModel):
             return "unknown"
         if self.fabric_width_cm < 150:
             return "narrow"
-        if self.fabric_width_cm <= 220:
+        if self.fabric_width_cm <= 400:
             return "standard"
         return "wide"
 

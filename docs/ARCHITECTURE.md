@@ -156,7 +156,7 @@ corrective instruction. Non-retryable errors (401/402/403/404) fail fast and are
 
 ## 4. Stage 2 — Deterministic rule engine
 
-`backend/app/rules/` (engine `1.0.0`, 57 declared rule IDs) is pure Python with no model calls.
+`backend/app/rules/` (engine `1.0.0`, 63 declared rule IDs) is pure Python with no model calls.
 
 Inputs (`RuleInputs`) are extracted from the validated classification and optional metadata. Fibre
 declarations are parsed conservatively into presence flags (`cellulosic_declared`,
@@ -168,7 +168,7 @@ Every rule trace contains: `rule_id`, `title`, `recommendation`, `rationale`, `i
 
 | Module | Rules | Logic |
 |---|---|---|
-| `loom_selection` | `LOOM-*` | Machine **class** from structure + weave/knit subtype, width band, volume band. Jacquard for large repeats, dobby for small geometric repeats, cam/tappet for plain/twill, multi-harness for satin, circular weft knitting for jersey/rib/interlock, specialist route for purl. Never an exact vendor model. Missing structure → no machine. |
+| `loom_selection` | `LOOM-*` | Machine **class** from structure + weave/knit subtype, width band, volume band. Jacquard for large repeats, dobby for small geometric repeats, cam/tappet for plain/twill, multi-harness for satin (4/5/8-harness), circular weft knitting for jersey/rib/interlock, specialist route for purl, and a conditional water-jet note for hydrophobic filament. Never an exact vendor model. Missing structure → no machine; width/volume are not allowed to imply a machine when the structure is unresolved. |
 | `yarn_preparation` | `YRN-*` | Paper's reference chain opening → carding → combing (conditional) → drawing → roving (conditional) → spinning (conditional) → winding. Combing/spinning route depend on fibre, count, and yarn architecture. No draft/speed/twist parameters. |
 | `finishing` | `FIN-*` | Desizing only for woven; scouring; bleaching conditional; mercerisation cellulosic-only, withheld without composition; heat-setting thermoplastic-only, withheld without composition; dyeing conditional on fibre chemistry; printing only for observed print; raising/calendering/embossing mapped to observed finishes; compaction for knits; chemical finishing requirement-driven; inspection. No recipes. |
 | `garment_construction` | `CON-*` | ISO 4915 stitch mapping (301, 401, 504/514, 602/605, 607) to ISO 4916 seam classes, thread/needle logic (ballpoint for knits, sharp/universal for wovens, indicative size ranges), SPI starting ranges, seam-allowance starting range, category-specific assembly sequence, provisional defaults when no stitch was observed. |
@@ -176,7 +176,7 @@ Every rule trace contains: `rule_id`, `title`, `recommendation`, `rationale`, `i
 Determinism: identical inputs produce identical module outputs (only `generated_at` changes).
 `overall_missing_information`, `assumptions`, and `review_flags` are aggregated and returned.
 
-Numeric envelopes (volume `<1,000 / 1,000–10,000 / >10,000 m`; width `<150 / 150–220 / >220 cm`;
+Numeric envelopes (volume `<1,000 / 1,000–10,000 / >10,000 m`; width `<150 / 150–400 / >400 cm`;
 needle and SPI ranges) are explicitly labelled as indicative starting points requiring trials.
 
 ## 5. Stage 3 — Report generation

@@ -87,82 +87,181 @@ def evaluate(inputs: RuleInputs) -> ModuleResult:
     else:
         _evaluate_woven(inputs, result, missing)
 
-    # Cross-cutting width / volume constraints.
-    if inputs.width_band == "wide":
-        result.add(
-            _trace(
-                "LOOM-W01",
-                "Wide-fabric constraint",
-                "Include projectile or wide-rapier looms in the shortlist; confirm that the reed "
-                "width and cloth roll handling can accommodate the finished width plus selvedge.",
-                f"Supplied fabric width is {inputs.fabric_width_cm:g} cm (>220 cm), which is at or beyond "
-                "the comfortable range of many air-jet installations.",
-                inputs={"fabric_width_cm": inputs.fabric_width_cm},
-                source="Lord & Mohamed (1982), weft-insertion and width envelopes (indicative)",
-                missing=["Finished width, selvedge allowance, and shrinkage allowance."],
-                review=True,
-            )
+    # If the weave/knit evidence is insufficient, do not let width/volume rules
+    # imply that a machine family has been selected.
+    if result.status == "insufficient_input":
+        result.notes.append(
+            "Width and production volume were not used to select a machine because the structure "
+            "is unresolved. Resolve the weave/knit first, then re-run the selection."
         )
-    elif inputs.width_band == "narrow":
-        result.add(
-            _trace(
-                "LOOM-W03",
-                "Narrow-fabric consideration",
-                "A rapier, shuttle, or frame loom is likely a better fit than a high-speed air-jet; "
-                "narrow widths waste the productive width of wide air-jet machines.",
-                f"Supplied fabric width is {inputs.fabric_width_cm:g} cm (<150 cm).",
-                inputs={"fabric_width_cm": inputs.fabric_width_cm},
-                source="Lord & Mohamed (1982), economic width envelopes (indicative)",
-            )
-        )
-    elif inputs.width_band == "unknown":
-        missing.append("Fabric width (cm) to check reed width, shrinkage allowance, and machine fit.")
-        review = True
+        result.missing_information = list(dict.fromkeys(missing))
+        result.human_review_required = True
+        result.summary = _summary(inputs, result)
+        return result
 
-    if inputs.volume_band == "low":
-        result.add(
-            _trace(
-                "LOOM-V01",
-                "Low-volume production",
-                "Favour sampling or flexible short-run equipment (frame loom, sample loom, or rapier) "
-                "over a high-speed dedicated installation.",
-                "At volumes below roughly 1,000 m, changeover and minimum-run economics usually "
-                "dominate over machine speed. This band is an indicative demonstration threshold.",
-                inputs={"production_volume_m": inputs.production_volume_m},
-                source="FabricSpec production-volume heuristic; confirm against factory costing",
-                review=True,
+    # Width / volume constraints depend on the fabric-formation technology.
+    if inputs.is_knitted:
+        if inputs.width_band == "wide":
+            result.add(
+                _trace(
+                    "LOOM-KW01",
+                    "Knitted width / machine geometry",
+                    "Confirm the finished open width, then select circular-machine diameter (tubular fabric) "
+                    "or flat V-bed needle-bed width (shaped panels). A wide knitted fabric does not imply a "
+                    "wide weaving machine.",
+                    f"Supplied fabric width is {inputs.fabric_width_cm:g} cm. For knits, width is governed by "
+                    "cylinder diameter/tube flattening or needle-bed width, not by loom reed width.",
+                    inputs={"fabric_width_cm": inputs.fabric_width_cm},
+                    source="Spencer, Knitting Technology (2001), circular and flat-bed machine geometry",
+                    missing=["Finished open width or tube diameter.", "Cut-and-sew vs fully-fashioned construction."],
+                    review=True,
+                )
             )
-        )
-    elif inputs.volume_band == "medium":
-        result.add(
-            _trace(
-                "LOOM-V02",
-                "Medium-volume production",
-                "A rapier loom is the usual flexible compromise for medium runs and multi-colour or "
-                "spun-yarn work; compare against a dobby/air-jet quote.",
-                "Rapier weft insertion handles a broad yarn range and several colours at moderate speed, "
-                "which suits medium volumes where flexibility matters.",
-                inputs={"production_volume_m": inputs.production_volume_m},
-                source="Lord & Mohamed (1982), weft-insertion comparison (indicative)",
+        elif inputs.width_band == "narrow":
+            result.add(
+                _trace(
+                    "LOOM-KW02",
+                    "Narrow knitted width",
+                    "A small circular tube or a flat V-bed machine is likely appropriate; confirm the "
+                    "finished width after relaxation and the required machine gauge.",
+                    f"Supplied fabric width is {inputs.fabric_width_cm:g} cm (<150 cm).",
+                    inputs={"fabric_width_cm": inputs.fabric_width_cm},
+                    source="Spencer, Knitting Technology (2001)",
+                    review=True,
+                )
             )
-        )
-    elif inputs.volume_band == "high":
-        result.add(
-            _trace(
-                "LOOM-V03",
-                "High-volume production",
-                "Shortlist air-jet (or projectile for heavy/wide work) after confirming yarn strength, "
-                "cleanliness, and the required weft colour count.",
-                "At volumes above roughly 10,000 m, high-speed weft insertion usually justifies dedicated "
-                "equipment. Air-jet requires strong, clean yarn and is intolerant of weak or hairy yarns.",
-                inputs={"production_volume_m": inputs.production_volume_m},
-                source="Lord & Mohamed (1982); machine-selection guidance (indicative)",
-                review=True,
+        elif inputs.width_band == "unknown":
+            missing.append("Finished knitted width or tube diameter for machine-geometry selection.")
+            review = True
+
+        if inputs.volume_band == "low":
+            result.add(
+                _trace(
+                    "LOOM-KV01",
+                    "Low-volume knitting",
+                    "Favour a flat V-bed or sampling machine for short runs and shaped panels; a circular "
+                    "machine is economical only when its minimum run is justified.",
+                    "Low volumes make changeover, sampling, and panel shaping more important than raw speed. "
+                    "The 1,000 m threshold is an indicative demonstration heuristic, not a machine limit.",
+                    inputs={"production_volume_m": inputs.production_volume_m},
+                    source="Spencer, Knitting Technology (2001); FabricSpec volume heuristic",
+                    review=True,
+                )
             )
-        )
+        elif inputs.volume_band in ("medium", "high"):
+            rule_id = "LOOM-KV02" if inputs.volume_band == "high" else "LOOM-KV03"
+            result.add(
+                _trace(
+                    rule_id,
+                    f"{inputs.volume_band.title()}-volume knitting",
+                    "A circular weft-knitting machine is normally the production route for jersey, rib, or "
+                    "interlock yardage; retain flat V-bed capacity for trims, collars, and shaped panels.",
+                    "Circular machines produce tubular yardage at high output. Flat V-bed machines remain "
+                    "necessary for fully-fashioned panels, intarsia, and some collars/cuffs.",
+                    inputs={"production_volume_m": inputs.production_volume_m},
+                    source="Spencer, Knitting Technology (2001)",
+                    review=True,
+                )
+            )
+        else:
+            missing.append("Production volume (m) to distinguish sampling from circular production.")
+            review = True
     else:
-        missing.append("Production volume (m) to distinguish sampling, flexible, and high-speed equipment.")
-        review = True
+        if inputs.width_band == "wide":
+            result.add(
+                _trace(
+                    "LOOM-W01",
+                    "Wide-fabric constraint",
+                    "Include projectile or wide-rapier looms in the shortlist; modern air-jets commonly cover "
+                    "about 190–400 cm, so widths beyond that range need a wide-rapier or projectile machine. "
+                    "Confirm reed width, selvedge, and cloth-roll handling.",
+                    f"Supplied fabric width is {inputs.fabric_width_cm:g} cm (>400 cm), beyond the common "
+                    "190–400 cm air-jet envelope. Projectile machines are offered up to about 655 cm and some "
+                    "rapiers to about 540 cm.",
+                    inputs={"fabric_width_cm": inputs.fabric_width_cm},
+                    source="Picanol/Tsudakoma air-jet widths; Itema projectile and Dornier rapier width ranges (2026)",
+                    missing=["Finished width, selvedge allowance, and shrinkage allowance."],
+                    review=True,
+                )
+            )
+        elif inputs.width_band == "narrow":
+            result.add(
+                _trace(
+                    "LOOM-W03",
+                    "Narrow-fabric consideration",
+                    "A rapier, shuttle, or frame loom is likely a better fit than a high-speed air-jet; "
+                    "narrow widths waste the productive width of wide air-jet machines.",
+                    f"Supplied fabric width is {inputs.fabric_width_cm:g} cm (<150 cm).",
+                    inputs={"fabric_width_cm": inputs.fabric_width_cm},
+                    source="Lord & Mohamed (1982); modern air-jet width ranges (indicative)",
+                )
+            )
+        elif inputs.width_band == "unknown":
+            missing.append("Fabric width (cm) to check reed width, shrinkage allowance, and machine fit.")
+            review = True
+
+        if inputs.volume_band == "low":
+            result.add(
+                _trace(
+                    "LOOM-V01",
+                    "Low-volume production",
+                    "Favour sampling or flexible short-run equipment (frame loom, sample loom, or rapier) "
+                    "over a high-speed dedicated installation.",
+                    "At volumes below roughly 1,000 m, changeover and minimum-run economics usually "
+                    "dominate over machine speed. This band is an indicative demonstration threshold.",
+                    inputs={"production_volume_m": inputs.production_volume_m},
+                    source="FabricSpec production-volume heuristic; confirm against factory costing",
+                    review=True,
+                )
+            )
+        elif inputs.volume_band == "medium":
+            result.add(
+                _trace(
+                    "LOOM-V02",
+                    "Medium-volume production",
+                    "A rapier loom is the usual flexible compromise for medium runs and multi-colour or "
+                    "spun-yarn work; compare against a dobby/air-jet quote.",
+                    "Rapier weft insertion handles a broad yarn range and several colours at moderate speed, "
+                    "which suits medium volumes where flexibility matters.",
+                    inputs={"production_volume_m": inputs.production_volume_m},
+                    source="Lord & Mohamed (1982); Picanol/Dornier rapier specifications (indicative)",
+                )
+            )
+        elif inputs.volume_band == "high":
+            result.add(
+                _trace(
+                    "LOOM-V03",
+                    "High-volume production",
+                    "Shortlist air-jet (or projectile for heavy/wide work) after confirming yarn strength, "
+                    "cleanliness, and the required weft colour count.",
+                    "At volumes above roughly 10,000 m, high-speed weft insertion usually justifies dedicated "
+                    "equipment. Air-jet requires strong, clean yarn and is intolerant of weak or hairy yarns.",
+                    inputs={"production_volume_m": inputs.production_volume_m},
+                    source="Lord & Mohamed (1982); Picanol/Toyota air-jet specifications (indicative)",
+                    review=True,
+                )
+            )
+        else:
+            missing.append("Production volume (m) to distinguish sampling, flexible, and high-speed equipment.")
+            review = True
+
+        if inputs.thermoplastic_declared and not inputs.cellulosic_declared and not inputs.protein_declared:
+            result.add(
+                _trace(
+                    "LOOM-WJ",
+                    "Water-jet candidate for hydrophobic filament",
+                    "If the declared synthetic is a continuous filament (not staple) and the fabric is "
+                    "hydrophobic, evaluate water-jet weaving as well as air-jet. Do not use water-jet for "
+                    "cotton, wool, or other absorbent yarns.",
+                    "Water-jet machines are used for polyester and nylon filament cloth and can exceed 1,000 rpm, "
+                    "but the yarn must not absorb water. The declared material does not currently distinguish "
+                    "filament from staple, so this remains conditional.",
+                    inputs={"declared_material": inputs.declared_material},
+                    source="Toyota Industries and Tsudakoma water-jet guidance; Gohl & Vilensky (fibre properties)",
+                    missing=["Filament vs staple yarn architecture.", "Hydrophobicity of the actual yarn."],
+                    review=True,
+                )
+            )
 
     result.missing_information = list(dict.fromkeys(missing))
     result.human_review_required = result.human_review_required or review
@@ -267,11 +366,12 @@ def _evaluate_woven(inputs: RuleInputs, result: ModuleResult, missing: list[str]
             _trace(
                 "LOOM-060",
                 "Satin/sateen shedding",
-                "Use a dobby or jacquard shedding system capable of at least five harnesses; confirm the "
-                "float length and harness count from the macro image.",
-                "Satin is defined by long floats over four or more yarns, which requires more harnesses "
-                "than a simple plain weave. A 4-harness satin is possible on some cam systems, but 5- and "
-                "8-harness satins generally need dobby or jacquard shedding.",
+                "Use a dobby or jacquard shedding system capable of the required harness count; confirm the "
+                "float length and harness count from the macro image. Four-harness satin exists; 5- and "
+                "8-harness satins are common and need correspondingly more harnesses.",
+                "Satin is defined by long floats over four or more yarns. A 4-harness satin can be woven on "
+                "some cam systems, while 5- and 8-harness satins generally need dobby or jacquard shedding. "
+                "The harness count, not the word 'satin' alone, determines the shedding requirement.",
                 inputs=base,
                 source="Lord & Mohamed (1982); weave-structure definitions",
                 missing=["Satin harness count (4, 5, or 8).", "Warp/weft float direction."],
@@ -279,9 +379,9 @@ def _evaluate_woven(inputs: RuleInputs, result: ModuleResult, missing: list[str]
             )
         )
         result.primary_machine = {
-            "machine_class": "Dobby or jacquard loom (5+ harness capability)",
+            "machine_class": "Dobby or jacquard loom (harness count matched to the satin repeat)",
             "fit": "primary",
-            "reason": "Long floats require multi-harness shedding.",
+            "reason": "Long floats require multi-harness shedding; 4-, 5-, and 8-harness satins differ.",
         }
     elif weave in ("other", "not_applicable"):
         result.status = "insufficient_input"

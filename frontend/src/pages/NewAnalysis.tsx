@@ -377,8 +377,12 @@ export default function NewAnalysis() {
                   </div>
                 ))}
               </div>
+              <div className="mt-3 rounded-lg border border-lilac/20 bg-lilac-mist px-3 py-2 text-[10.5px] leading-relaxed text-lilac-deep">
+                <strong>Recommended set:</strong> 7 images — 1 full garment, 3 macro close-ups, 3 seam details.
+                The app runs with 1 image but will mark unsupported properties as unknown.
+              </div>
               {!images.macro_fabric.length && (
-                <div className="mt-3 flex items-start gap-2 rounded-lg border border-wheat/50 bg-[#FBF5E9] px-3 py-2 text-[10.5px] leading-relaxed text-[#6b5630]">
+                <div className="mt-2 flex items-start gap-2 rounded-lg border border-wheat/50 bg-[#FBF5E9] px-3 py-2 text-[10.5px] leading-relaxed text-[#6b5630]">
                   <CircleAlert size={13} className="mt-0.5 shrink-0" />
                   Without a macro close-up, weave and knit structure will be returned as unknown.
                 </div>

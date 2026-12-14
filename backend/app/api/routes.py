@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import io
 import json
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
+import qrcode
 from pydantic import ValidationError
 
 from ..config import Settings
@@ -522,4 +525,27 @@ async def analyse_sample(
         provider_factory=_provider_factory(request),
     )
     return AnalysisCreateResponse(id=record.id, status=record.status, title=record.title, images=record.images)
+
+@router.get("/qr")
+async def qr_code(url: str) -> Response:
+    """Generate a QR code for a public deployment or LAN URL.
+
+    This does not fetch the URL; it only renders the string. Use it on a slide
+    so judges can open the deployed app on a phone.
+    """
+    cleaned = url.strip()
+    parsed = urlparse(cleaned)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc or len(cleaned) > 500:
+        raise HTTPException(status_code=400, detail="Provide an absolute http(s) URL up to 500 characters.")
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=2)
+    qr.add_data(cleaned)
+    qr.make(fit=True)
+    image = qr.make_image(fill_color="#26241F", back_color="#FFFDF9")
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    return Response(
+        content=buffer.getvalue(),
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=300"},
+    )
 

@@ -200,3 +200,12 @@ def test_bundled_sample_preserves_attribution_and_runs(client: TestClient):
     record = client.get(f"/api/analyses/{body['id']}").json()
     assert record["images"][1]["source_url"].startswith("https://commons.wikimedia.org/")
     client.delete(f"/api/analyses/{body['id']}")
+
+
+def test_qr_code_endpoint(client: TestClient):
+    response = client.get("/api/qr", params={"url": "https://example.com/fabricspec"})
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert response.content[:8] == b"\x89PNG\r\n\x1a\n"
+    bad = client.get("/api/qr", params={"url": "javascript:alert(1)"})
+    assert bad.status_code == 400

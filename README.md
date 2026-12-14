@@ -26,12 +26,28 @@ is explicitly out of scope.
   stitch construction, with image-level evidence.
 - Strict validation: unknown is allowed, missing macro/seam images are enforced, measured GSM
   overrides visual weight, confidence is an ordinal band, and review flags are explicit.
-- Deterministic four-module rule engine (57 declared rule IDs): loom/fabric formation, yarn
+- Deterministic four-module rule engine (63 declared rule IDs): loom/fabric formation, yarn
   preparation, finishing, and garment construction. Fibre-dependent processes stay conditional.
+- Rule engine cross-validated against ISO 4915/4916, ASTM D6193, finishing references, and current
+  manufacturer width/speed/patterning data. Six real issues were found and fixed; see
+  [`docs/RULE_VALIDATION.md`](docs/RULE_VALIDATION.md).
 - Fixed 15-section manufacturing report, PDF via WeasyPrint, and full JSON export.
 - Searchable analysis history, stage progress, retry on failure, and an explicit provider/system page.
 - A bundled denim-jacket demonstration sample with Wikimedia Commons attribution.
 - A repeatable model-evaluation harness with actual results recorded.
+
+## How many images does it need?
+
+| Coverage | Images | What the report can do |
+|---|---:|---|
+| Minimum to run | **1** (any category) | Generates a report, but most properties are `unknown` and flagged for review. |
+| Structure + weave/knit | **3** (1 full garment + 2 macro) | Resolves fabric structure, weave/knit, weight class, surface finish; no stitch assessment. |
+| Adds construction | **5** (1 full + 2 macro + 2 seam) | Adds stitch type, seam/construction recommendations, assembly guidance. |
+| Recommended / strong demo | **7–9** (1 full + 3–4 macro + 3–4 seam) | Best evidence coverage; fewer review flags. |
+| Hard maximum | **12** | Configurable via `FABRICSPEC_MAX_IMAGES_PER_ANALYSIS`. |
+
+The six-image bundled denim sample (1 full + 2 macro + 3 seam) already produces the full 15-section
+report. Fibre-scale/microscopy images are not used — fibre identification is out of scope.
 
 ## At a glance
 
@@ -41,8 +57,20 @@ is explicitly out of scope.
 | Backend | Python 3.10+ · FastAPI · Pydantic v2 · SQLite · Jinja2 · WeasyPrint |
 | Provider | OpenCode Go (default `gemini-4-argon`), OpenAI-compatible adapter, explicit fixture adapter |
 | Schema | `1.0.0` (Pydantic), prompt `1.0.0`, rule engine `1.0.0` |
-| Tests | 42 backend tests (rules, validation, report/PDF/JSON, API) |
+| Tests | 49 backend tests (rules, validation, report/PDF/JSON, API, QR) |
 | Evaluation | 12-image DTD structure set: 0.917 accuracy / 0.916 macro F1 for both tested models; full artifacts in `evaluation/results/` |
+
+## Deploy, mobile, and QR
+
+The app is a long-running FastAPI service with SQLite, local uploads, background stages, and
+WeasyPrint — so **Vercel serverless alone is not suitable as-is**. Use a container host with a
+persistent disk (Render, Railway, Fly.io, or a VPS). A `Dockerfile` and `docker-compose.yml` are
+included. Full steps, mobile notes, and the QR workflow are in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+The System page has a **“Open on a phone / judge QR”** card: enter the deployed HTTPS URL, download
+the QR, put it on a slide, and judges can scan it to open the live app. For a local demo, run
+`uvicorn --host 0.0.0.0`, use the laptop LAN IP, and generate the QR for that address.
 
 ## Quick start
 
@@ -180,7 +208,7 @@ backend/
       report_service.py     15-section report, PDF, JSON
       store.py              SQLite persistence
       sample_service.py     bundled demonstration samples
-    rules/                  deterministic engine (57 rules)
+    rules/                  deterministic engine (63 rules)
     templates/              print report template
     tests/                  pytest suite
   data/samples/             attributed demonstration images
@@ -220,8 +248,11 @@ Console (pay-as-you-go) or another vision provider via `FABRICSPEC_PROVIDER=open
 ## Documentation
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — full architecture, data flow, validation, rules.
+- [`docs/RULE_VALIDATION.md`](docs/RULE_VALIDATION.md) — ISO/ASTM and machine-data cross-validation, with the six corrections.
+- [`docs/STANDARDS_AND_CERTIFICATIONS.md`](docs/STANDARDS_AND_CERTIFICATIONS.md) — encoded standards vs. test methods and certification schemes.
 - [`docs/MODEL_SELECTION.md`](docs/MODEL_SELECTION.md) — provider investigation and evaluation.
 - [`docs/DATASET.md`](docs/DATASET.md) — dataset inspection, labels, integrity issue.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — hosting, mobile access, QR, security.
 - [`evaluation/README.md`](evaluation/README.md) — evaluation methodology.
 
 ## License / attribution

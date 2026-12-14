@@ -165,3 +165,67 @@ def test_rule_engine_never_fabricates_machine_model():
     dump = " ".join(str(r.recommendation) for r in rules.flattened_rules())
     assert "exact model" not in dump.lower()
     assert "supplier" in dump.lower() or "confirm" in dump.lower()
+
+
+def test_knitted_width_does_not_recommend_weaving_machines():
+    result = loom_selection.evaluate(
+        rule_inputs(
+            structure="knitted",
+            weave="not_applicable",
+            knit="jersey",
+            fabric_width_cm=420,
+            production_volume_m=50_000,
+        )
+    )
+    text = " ".join(r.recommendation for r in result.recommendations).lower()
+    assert "projectile" not in text
+    assert "air-jet" not in text
+    assert any(r.rule_id == "LOOM-KW01" for r in result.recommendations)
+    assert any(r.rule_id in ("LOOM-KV02", "LOOM-KV03") for r in result.recommendations)
+
+
+def test_modern_air_jet_width_is_not_flagged_as_wide():
+    result = loom_selection.evaluate(rule_inputs(fabric_width_cm=300))
+    ids = {r.rule_id for r in result.recommendations}
+    assert "LOOM-W01" not in ids
+    wide = loom_selection.evaluate(rule_inputs(fabric_width_cm=420))
+    assert any(r.rule_id == "LOOM-W01" for r in wide.recommendations)
+
+
+def test_satin_rule_acknowledges_four_harness_satin():
+    result = loom_selection.evaluate(rule_inputs(weave="satin"))
+    trace = next(r for r in result.recommendations if r.rule_id == "LOOM-060")
+    assert "Four-harness satin exists" in trace.recommendation
+    assert "at least five harnesses" not in trace.recommendation
+    assert "4-, 5-, and 8-harness" in result.primary_machine["reason"]
+
+
+def test_water_jet_only_raised_for_hydrophobic_thermoplastic():
+    result = loom_selection.evaluate(
+        rule_inputs(declared_material="100% polyester", declared_fibers=["polyester"],
+                    cellulosic_declared=False, protein_declared=False, thermoplastic_declared=True)
+    )
+    assert any(r.rule_id == "LOOM-WJ" for r in result.recommendations)
+    cotton = loom_selection.evaluate(rule_inputs())
+    assert all(r.rule_id != "LOOM-WJ" for r in cotton.recommendations)
+
+
+def test_embossing_withheld_without_thermoplastic_or_resin():
+    result = finishing.evaluate(
+        rule_inputs(surface_finishes=["embossed"], declared_material="100% cotton",
+                    declared_fibers=["cotton"], cellulosic_declared=True, thermoplastic_declared=False)
+    )
+    step = next(s for s in result.process_chain if s.key == "embossing")
+    assert step.applicability == "withheld"
+    trace = next(r for r in result.recommendations if r.rule_id == "FIN-010")
+    assert "withheld" in trace.recommendation.lower()
+
+
+def test_unresolved_weave_does_not_imply_a_machine_from_volume():
+    result = loom_selection.evaluate(rule_inputs(weave="unknown", production_volume_m=50_000))
+    ids = {r.rule_id for r in result.recommendations}
+    assert result.primary_machine is None
+    assert "LOOM-V03" not in ids
+    assert "LOOM-V02" not in ids
+    assert "LOOM-W01" not in ids
+    assert any("not used to select a machine" in note for note in result.notes)
