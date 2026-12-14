@@ -1,0 +1,131 @@
+{
+  "dataset": "Ishuuuuuuu/Fabric-spec-dataset",
+  "subset": "DTD texture subset (knitted / woven classes)",
+  "task": "fabric structure: woven vs knitted",
+  "license": "See DTD / dataset terms; used for evaluation only",
+  "split": "dataset-provided texture classes; 6 per class selected after visual review",
+  "verification": "Labels reviewed visually by the project author, who is not a certified textile expert. Ambiguous images were excluded.",
+  "note": "Small demonstration set of texture close-ups, not garments. It is not an industrial benchmark. BDFD9 fabric_type labels were audited and found unreliable for structure (see label-audit-bdfd9.json).",
+  "images": [
+    {
+      "sample_id": "woven_0002",
+      "filename": "woven_0002.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0002.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0002.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "woven_0003",
+      "filename": "woven_0003.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0003.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0003.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "woven_0004",
+      "filename": "woven_0004.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0004.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0004.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "woven_0005",
+      "filename": "woven_0005.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0005.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0005.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "woven_0007",
+      "filename": "woven_0007.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0007.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0007.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "woven_0009",
+      "filename": "woven_0009.jpg",
+      "path": "raw/dtd/dtd/images/woven/woven_0009.jpg",
+      "label": "woven",
+      "dataset_label": "woven",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/woven/woven_0009.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0023",
+      "filename": "knitted_0023.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0023.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0023.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0072",
+      "filename": "knitted_0072.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0072.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0072.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0075",
+      "filename": "knitted_0075.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0075.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0075.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0076",
+      "filename": "knitted_0076.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0076.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0076.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0079",
+      "filename": "knitted_0079.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0079.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0079.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    },
+    {
+      "sample_id": "knitted_0083",
+      "filename": "knitted_0083.jpg",
+      "path": "raw/dtd/dtd/images/knitted/knitted_0083.jpg",
+      "label": "knitted",
+      "dataset_label": "knitted",
+      "split": "not_applicable",
+      "url": "https://huggingface.co/datasets/Ishuuuuuuu/Fabric-spec-dataset/resolve/main/raw/dtd/dtd/images/knitted/knitted_0083.jpg",
+      "note": "Texture close-up; label visually checked for interlacement vs loop structure. Excludes ambiguous printed/coated examples."
+    }
+  ]
+}

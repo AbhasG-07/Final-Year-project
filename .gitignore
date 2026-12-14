@@ -29,3 +29,6 @@ backend/data/eval_cache/
 
 # TypeScript build artifact
 tsconfig.tsbuildinfo
+
+# Evaluation cache (downloaded dataset images)
+evaluation/cache/

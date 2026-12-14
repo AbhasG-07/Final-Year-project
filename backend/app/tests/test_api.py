@@ -181,3 +181,22 @@ def test_rules_catalog(client: TestClient):
     body = response.json()
     assert "LOOM-020" in body["rule_ids"]
     assert body["engine_version"] == "1.0.0"
+
+
+def test_bundled_sample_preserves_attribution_and_runs(client: TestClient):
+    samples = client.get("/api/samples")
+    assert samples.status_code == 200
+    assert any(item["id"] == "denim_jacket" for item in samples.json())
+
+    response = client.post("/api/samples/denim_jacket/analyse")
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert len(body["images"]) == 6
+    assert all(image["attribution"] for image in body["images"])
+    assert any(image["source_url"] for image in body["images"])
+
+    status = client.get(f"/api/analyses/{body['id']}/status").json()
+    assert status["status"] == "complete"
+    record = client.get(f"/api/analyses/{body['id']}").json()
+    assert record["images"][1]["source_url"].startswith("https://commons.wikimedia.org/")
+    client.delete(f"/api/analyses/{body['id']}")

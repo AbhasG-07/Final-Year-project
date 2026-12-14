@@ -80,7 +80,7 @@ function ModuleSection({ module }: { module: ModuleResult }) {
                 {statusChip(module.status)}
               </div>
               <p className="mt-0.5 text-[10.5px] text-faint">
-                rule module v{module.version} · {module.recommendations.length} rules fired
+                rule module v{module.version} · {module.recommendations.length} rule{module.recommendations.length === 1 ? "" : "s"} fired
               </p>
             </div>
           </div>

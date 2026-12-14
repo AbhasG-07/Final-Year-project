@@ -32,6 +32,7 @@ class Settings(BaseSettings):
 
     # Storage
     data_dir: Path = BACKEND_DIR / "data"
+    samples_dir: Path = BACKEND_DIR / "data" / "samples"
     database_url: str = ""  # reserved; SQLite path is derived from data_dir
 
     # Inference provider
@@ -79,10 +80,6 @@ class Settings(BaseSettings):
     @property
     def templates_dir(self) -> Path:
         return Path(__file__).resolve().parent / "templates"
-
-    @property
-    def samples_dir(self) -> Path:
-        return self.data_dir / "samples"
 
     @property
     def cors_origin_list(self) -> list[str]:

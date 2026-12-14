@@ -5,6 +5,7 @@ import type {
   AppConfig,
   ProviderStatus,
   ReportResponse,
+  SampleSummary,
   Stats,
   StatusResponse,
 } from "../types/api";
@@ -69,6 +70,9 @@ export const api = {
   retryAnalysis: (id: string) => request<{ status: string }>(`/analyses/${id}/retry`, { method: "POST" }),
   deleteAnalysis: (id: string) => request<void>(`/analyses/${id}`, { method: "DELETE" }),
   getReport: (id: string) => request<ReportResponse>(`/analyses/${id}/report`),
+  listSamples: () => request<SampleSummary[]>("/samples"),
+  analyseSample: (id: string) =>
+    request<AnalysisCreateResponse>(`/samples/${id}/analyse`, { method: "POST" }),
   imageUrl: (analysisId: string, imageId: string, thumbnail = false) =>
     `${BASE}/analyses/${analysisId}/images/${imageId}${thumbnail ? "?thumbnail=true" : ""}`,
   pdfUrl: (id: string) => `${BASE}/analyses/${id}/report.pdf`,

@@ -483,7 +483,12 @@ async def analyse_sample(
 
     analysis_id = f"ana_{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}_{__import__('uuid').uuid4().hex[:6]}"
     title = str(sample.get("name") or "Demonstration sample")
-    store.create(analysis_id=analysis_id, title=title, metadata=meta, is_fixture=False)
+    store.create(
+        analysis_id=analysis_id,
+        title=title,
+        metadata=meta,
+        is_fixture=settings.provider == "fixture",
+    )
     saved: list[tuple[Any, Path, Path]] = []
     try:
         for position, image in enumerate(sample["images"]):

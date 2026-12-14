@@ -332,6 +332,7 @@ class StubVisionProvider(VisionProvider):
 def test_settings(tmp_path: Path) -> Settings:
     return Settings(
         data_dir=tmp_path / "data",
+        samples_dir=Path(__file__).resolve().parents[2] / "data" / "samples",
         provider="fixture",
         model="stub-vision-1",
         allow_fixture_mode=True,

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import logging
 import re
 from datetime import datetime, timezone
 from typing import Any
@@ -24,6 +25,7 @@ from ..rules.rule_registry import FIBRE_TERMS
 from .providers.base import ProviderError, VisionProvider
 
 REPORT_VERSION = "1.0.0"
+logger = logging.getLogger("fabricspec.report")
 
 
 class ReportTable(BaseModel):
@@ -127,10 +129,11 @@ def _deterministic_summary(record: AnalysisRecord, rules: RuleEngineResult) -> s
     knit = c.knit.value
     weight = c.weight.value
     machine = rules.primary_machine["machine_class"] if rules.primary_machine else "not yet selectable"
+    sample_label = record.metadata.garment_category or "garment"
+    article = "an" if sample_label[:1].lower() in ("a", "e", "i", "o", "u") else "a"
     parts = [
-        f"FabricSpec analysed {len(record.images)} photograph(s) of a "
-        f"{record.metadata.garment_category or 'garment sample'} using the hosted model "
-        f"{c.provenance.model_id}."
+        f"FabricSpec analysed {len(record.images)} photograph(s) of {article} "
+        f"{sample_label} sample using the hosted model {c.provenance.model_id}."
     ]
     if structure == "woven":
         parts.append(
@@ -217,7 +220,7 @@ async def _polish_summary(
         max_output_tokens=500,
     )
     text = " ".join(response.text.split())
-    if len(text) < 80 or len(text) > 1600:
+    if len(text) < 80 or len(text) > 2200:
         raise ValueError("Narrative length outside the accepted range.")
 
     # Guard 1: no new numbers. Every number in the prose must appear in the fact sheet.
@@ -231,7 +234,9 @@ async def _polish_summary(
     text_lower = text.lower()
     for family_terms in FIBRE_TERMS.values():
         for term in family_terms:
-            if term in text_lower and term not in declared:
+            if term in declared:
+                continue
+            if re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", text_lower):
                 raise ValueError(f"Narrative named an undeclared fibre term: {term}")
 
     # Guard 3: forbidden claims.
@@ -708,6 +713,7 @@ async def generate_report(
             summary = polished
             narrative_source = source
         except (ProviderError, ValueError, Exception) as exc:  # noqa: BLE001 - fallback is intentional
+            logger.warning("Report narrative polish rejected; keeping deterministic summary: %s", exc)
             narrative_source = f"deterministic (LLM polish unavailable: {type(exc).__name__})"
 
     sections = _build_sections(record, rules)

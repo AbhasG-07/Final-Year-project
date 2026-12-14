@@ -1,0 +1,175 @@
+{
+  "model_id": "claude-haiku-5-5",
+  "provider": "opencode-go",
+  "evaluated_at": "2026-12-14T17:14:03.944655+00:00",
+  "task": "fabric structure (woven vs knitted)",
+  "predictions": [
+    {
+      "sample_id": "woven_0002",
+      "filename": "woven_0002.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 3621,
+      "cost_usd": 0.00027052,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"low\",\"evidence\":\"The surface shows staggered rows of elongated, rounded loops that look like stacked V-shaped stitches, suggesting interlocking loops rather than crossing warp and weft floats, though the resolution makes the loop legs hard to confirm.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "woven_0003",
+      "filename": "woven_0003.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2158,
+      "cost_usd": 0.00021253,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"high\",\"evidence\":\"Distinct horizontal and vertical yarn bands cross at right angles in a basket-weave pattern, with alternating over-and-under float blocks, indicating two interlaced yarn systems rather than interlocking loops.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "woven_0004",
+      "filename": "woven_0004.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2053,
+      "cost_usd": 0.00016515,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"medium\",\"evidence\":\"A dense, regular grid of brown yarns crosses at right angles with a tight over-under interlacing pattern, and no loop legs or wale and course columns are visible.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "woven_0005",
+      "filename": "woven_0005.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2775,
+      "cost_usd": 0.0001414,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"medium\",\"evidence\":\"The regular, grid-like crossing of yarns at right angles with small over-under interlacing points, resembling a plain or basket weave, suggests a woven structure rather than interlocking loops, though the image is somewhat low-resolution.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "woven_0007",
+      "filename": "woven_0007.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2359,
+      "cost_usd": 0.00014415,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"medium\",\"evidence\":\"The image shows regular over-under interlacing of perpendicular yarn systems forming a visible grid with floats bridging across rows, consistent with a woven (basketweave-like) structure rather than interlocking loops.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "woven_0009",
+      "filename": "woven_0009.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2363,
+      "cost_usd": 0.0001439,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"medium\",\"evidence\":\"The close-up shows a regular grid of crossing yarns with a plain-weave-like over-under pattern and no visible loop legs or wale/course structure, consistent with a woven linen-type fabric, though the image is somewhat soft and slubby.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0023",
+      "filename": "knitted_0023.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 2159,
+      "cost_usd": 0.00014415,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The image shows interlocking loop-shaped stitches arranged in clear wales and courses with visible loop legs, a textured knit pattern typical of knitted fabric rather than crossing warp and weft yarns.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0072",
+      "filename": "knitted_0072.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 1504,
+      "cost_usd": 0.00014415,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The close-up shows interlocking yarn loops forming visible rows of V-shaped stitches and regular wales and courses typical of a hand-knit textured stitch, with no warp-weft interlacing pattern.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0075",
+      "filename": "knitted_0075.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 1970,
+      "cost_usd": 0.00014815,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The image shows a textured surface of interlocking yarn loops with visible rounded stitch bumps arranged in diagonal rows, consistent with a knit (seed/moss-type) stitch rather than crossing warp and weft yarns.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0076",
+      "filename": "knitted_0076.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 1667,
+      "cost_usd": 0.0001339,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The image shows regular vertical wales of V-shaped interlocking loops stacked in courses, a clear stockinette-like knit pattern rather than crossing warp and weft yarns.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0079",
+      "filename": "knitted_0079.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 2463,
+      "cost_usd": 0.0001149,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The image shows interlocking V-shaped loops arranged in visible vertical wales and horizontal courses typical of stockinette knit, with no straight warp and weft crossing pattern.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "knitted_0083",
+      "filename": "knitted_0083.jpg",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 1544,
+      "cost_usd": 0.0001194,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The image shows a pink textile with visible interlocking loop texture, rows of stitches (courses) and columns (wales) typical of a garter/seed stitch knit, with a folded edge that curls like knitted fabric.\"}",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "n": 12,
+    "accuracy": 0.9167,
+    "macro_f1": 0.9161,
+    "per_class": {
+      "woven": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091
+      },
+      "knitted": {
+        "support": 6,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      }
+    },
+    "confusion_matrix": {
+      "woven": {
+        "woven": 5,
+        "knitted": 1,
+        "unknown": 0
+      },
+      "knitted": {
+        "woven": 0,
+        "knitted": 6,
+        "unknown": 0
+      }
+    },
+    "unknown_predictions": 0
+  },
+  "mean_latency_ms": 2220,
+  "total_cost_usd": 0.00188
+}

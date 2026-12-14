@@ -288,6 +288,14 @@ export interface AnalysisCreateResponse {
   images: ImageAsset[];
 }
 
+export interface SampleSummary {
+  id: string;
+  name: string;
+  description: string;
+  image_count: number;
+  attribution: string[];
+}
+
 export interface ReportResponse {
   report: ReportDocument;
   classification: ClassificationResult | null;

@@ -1,0 +1,175 @@
+{
+  "model_id": "gemini-4-argon",
+  "provider": "opencode-go",
+  "evaluated_at": "2026-12-14T17:08:01.998742+00:00",
+  "task": "fabric structure (woven vs knitted)",
+  "predictions": [
+    {
+      "sample_id": "BDFD9_0986",
+      "filename": "BDFD9_0986.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 6892,
+      "cost_usd": 0.00662,
+      "raw": "{\"structure\": \"knitted\", \"confidence\": \"high\", \"evidence\": \"The fabric displays clear vertical wales of interlocking V-shaped loops, and the central hole exhibits characteristic unraveling of knitted loops and laddering along the wales below it.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0998",
+      "filename": "BDFD9_0998.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 7047,
+      "cost_usd": 0.00644,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"Vertical wales formed by interlocking V-shaped loop legs are clearly visible across the fabric surface, along with unraveling loops and laddering around the hole.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1000",
+      "filename": "BDFD9_1000.jpg",
+      "truth": "woven",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": 9564,
+      "cost_usd": 0.009744,
+      "raw": "{\"structure\":\"unknown\",\"confidence\":\"high\",\"evidence\":\"The image is taken from too far away to resolve individual yarns, loops, or orthogonal interlacing.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1007",
+      "filename": "BDFD9_1007.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 5398,
+      "cost_usd": 0.006544,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"medium\",\"evidence\":\"The torn fabric edges curl inward strongly without fraying, and a fine grid of vertical wales and horizontal courses is faintly visible upon close inspection.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1030",
+      "filename": "BDFD9_1030.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 7591,
+      "cost_usd": 0.0065,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"Distinct vertical columns of interlocking V-shaped loops (wales) are clearly visible across the fabric surface, along with unraveling loops and curling edges around the central hole.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1031",
+      "filename": "BDFD9_1031.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 6935,
+      "cost_usd": 0.0073,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The fabric shows distinct vertical wales of interlocking loops, vertical laddering runs, and unraveled curly loop yarns along the bottom edge of the hole.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0003",
+      "filename": "BDFD9_0003.webp",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 9413,
+      "cost_usd": 0.00642,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"medium\",\"evidence\":\"Fine vertical columns of interlocking loops (wales) are discernible across the fabric folds, along with a small dropped-stitch hole inside the orange circle.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0008",
+      "filename": "BDFD9_0008.webp",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 6856,
+      "cost_usd": 0.00634,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"medium\",\"evidence\":\"Fine horizontal courses of interlocking loops (reverse jersey purl bumps) with a horizontal barré/course defect running across the middle.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0009",
+      "filename": "BDFD9_0009.webp",
+      "truth": "knitted",
+      "prediction": "woven",
+      "correct": false,
+      "latency_ms": 6782,
+      "cost_usd": 0.00726,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"high\",\"evidence\":\"Two orthogonal yarn systems interlace at right angles to form a clear grid of vertical warp and horizontal weft yarns, including a prominent horizontal weft defect across the center.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0010",
+      "filename": "BDFD9_0010.webp",
+      "truth": "knitted",
+      "prediction": "woven",
+      "correct": false,
+      "latency_ms": 7505,
+      "cost_usd": 0.0062,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"high\",\"evidence\":\"Two perpendicular sets of yarns clearly interlace in a regular orthogonal grid characteristic of a plain weave structure.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0015",
+      "filename": "BDFD9_0015.webp",
+      "truth": "knitted",
+      "prediction": "knitted",
+      "correct": true,
+      "latency_ms": 5275,
+      "cost_usd": 0.00642,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The fabric clearly displays vertical columns of V-shaped loop legs (wales) characteristic of the technical face of a weft-knitted jersey structure.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0017",
+      "filename": "BDFD9_0017.webp",
+      "truth": "knitted",
+      "prediction": "woven",
+      "correct": false,
+      "latency_ms": 6801,
+      "cost_usd": 0.006456,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"medium\",\"evidence\":\"Orthogonal grid of vertical warp and horizontal weft yarns crossing at right angles is visible across the fabric surface, along with a vertical warp-direction defect.\"}",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "n": 12,
+    "accuracy": 0.25,
+    "macro_f1": 0.2143,
+    "per_class": {
+      "woven": {
+        "support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "knitted": {
+        "support": 6,
+        "precision": 0.375,
+        "recall": 0.5,
+        "f1": 0.4286
+      }
+    },
+    "confusion_matrix": {
+      "woven": {
+        "woven": 0,
+        "knitted": 5,
+        "unknown": 1
+      },
+      "knitted": {
+        "woven": 3,
+        "knitted": 3,
+        "unknown": 0
+      }
+    },
+    "unknown_predictions": 1
+  },
+  "mean_latency_ms": 7172,
+  "total_cost_usd": 0.08224
+}

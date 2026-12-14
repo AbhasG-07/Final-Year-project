@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -20,7 +20,7 @@ import { ErrorBanner, InfoNote, SectionTitle } from "../components/ui";
 import { PendingImage, UPLOAD_CONFIG, UploadZone } from "../components/UploadZone";
 import { api, formatError } from "../services/api";
 import { useApp } from "../services/AppContext";
-import type { ImageKind } from "../types/api";
+import type { ImageKind, SampleSummary } from "../types/api";
 import { classNames, humanize } from "../lib/format";
 
 const KINDS: ImageKind[] = ["full_garment", "macro_fabric", "seam_detail"];
@@ -103,6 +103,15 @@ export default function NewAnalysis() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [samples, setSamples] = useState<SampleSummary[]>([]);
+  const [startingSample, setStartingSample] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .listSamples()
+      .then(setSamples)
+      .catch(() => setSamples([]));
+  }, []);
 
   const totalImages = KINDS.reduce((sum, kind) => sum + images[kind].length, 0);
   const maxImages = config?.maxImagesPerAnalysis ?? 12;
@@ -217,6 +226,22 @@ export default function NewAnalysis() {
     }
   };
 
+  const loadSample = async (sample: SampleSummary) => {
+    setError(null);
+    if (!providerReady) {
+      setError("The inference provider is not configured. Add a key in the backend environment before running a sample.");
+      return;
+    }
+    setStartingSample(sample.id);
+    try {
+      const created = await api.analyseSample(sample.id);
+      navigate(`/analyses/${created.id}/run`, { replace: true });
+    } catch (err) {
+      setError(formatError(err));
+      setStartingSample(null);
+    }
+  };
+
   const stepValid = step === 1 ? totalImages > 0 : true;
   const goNext = () => {
     setError(null);
@@ -264,6 +289,43 @@ export default function NewAnalysis() {
       {step === 1 && (
         <div className="fade-up grid gap-4 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="space-y-4">
+            {samples.length > 0 && (
+              <section className="panel overflow-hidden border-lilac/30 bg-lilac-mist/50">
+                <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Sparkles size={14} className="text-lilac-deep" />
+                      <h3 className="text-[12.5px] font-extrabold">Try a demonstration sample</h3>
+                      <span className="chip-lilac !py-0.5">attribution preserved</span>
+                    </div>
+                    <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-muted">
+                      Six Wikimedia Commons frames of a denim jacket: full garment, twill macro, selvedge, and
+                      overlock seam details. It runs through the live model exactly like an upload.
+                    </p>
+                  </div>
+                </div>
+                {samples.map((sample) => (
+                  <div key={sample.id} className="flex flex-wrap items-center gap-3 border-t border-lilac/15 px-4 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11.5px] font-bold text-ink">{sample.name}</p>
+                      <p className="mt-0.5 text-[10px] text-faint">
+                        {sample.image_count} images · {sample.attribution.slice(0, 2).join(" · ")}
+                        {sample.attribution.length > 2 ? " · …" : ""}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary !text-[10.5px]"
+                      onClick={() => void loadSample(sample)}
+                      disabled={Boolean(startingSample) || !providerReady}
+                    >
+                      {startingSample === sample.id ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
+                      {startingSample === sample.id ? "Starting…" : "Run sample"}
+                    </button>
+                  </div>
+                ))}
+              </section>
+            )}
             {KINDS.map((kind) => {
               const meta = UPLOAD_CONFIG[kind];
               return (

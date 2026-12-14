@@ -1,0 +1,200 @@
+{
+  "model_id": "claude-haiku-5-5",
+  "provider": "opencode-go",
+  "evaluated_at": "2026-12-14T17:09:56.538041+00:00",
+  "task": "fabric structure (woven vs knitted)",
+  "predictions": [
+    {
+      "sample_id": "BDFD9_0986",
+      "filename": "BDFD9_0986.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 2762,
+      "cost_usd": 0.0003459,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The close-up shows fine, regular vertical wales and horizontal courses of interlocking loops, and the torn hole unravels into looped yarn ends consistent with a knit rather than interlaced warp and weft.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0998",
+      "filename": "BDFD9_0998.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 2465,
+      "cost_usd": 0.0003489,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"high\",\"evidence\":\"The fabric shows fine interlocking V-shaped loops arranged in regular vertical wales and horizontal courses, and the hole edge displays looped yarn ends typical of a knit rather than crossing warp and weft yarns.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1000",
+      "filename": "BDFD9_1000.jpg",
+      "truth": "woven",
+      "prediction": "woven",
+      "correct": true,
+      "latency_ms": 2892,
+      "cost_usd": 0.0004494,
+      "raw": "{\"structure\":\"woven\",\"confidence\":\"low\",\"evidence\":\"The surface shows a fine, even crosshatch texture and the cut edge of the opening looks slightly frayed, which is consistent with a plain-weave fabric, though the individual warp and weft interlacing is not clearly resolved at this resolution.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1007",
+      "filename": "BDFD9_1007.jpg",
+      "truth": "woven",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": 3067,
+      "cost_usd": 0.0004484,
+      "raw": "{\"structure\":\"unknown\",\"confidence\":\"low\",\"evidence\":\"The backlit close-up shows a smooth, light-diffusing cream fabric with only faint surface texture, and neither warp/weft crossings nor distinct loop legs and wales are resolved.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1030",
+      "filename": "BDFD9_1030.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 2429,
+      "cost_usd": 0.0003489,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"medium\",\"evidence\":\"The fabric shows fine vertical wales and horizontal courses with a rib-like loop texture around the hole, consistent with interlocking loops rather than a crossing warp-weft grid, though the image is somewhat low-detail.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_1031",
+      "filename": "BDFD9_1031.jpg",
+      "truth": "woven",
+      "prediction": "knitted",
+      "correct": false,
+      "latency_ms": 3210,
+      "cost_usd": 0.0004464,
+      "raw": "{\"structure\":\"knitted\",\"confidence\":\"low\",\"evidence\":\"The fabric shows fine, closely spaced vertical striations that could be wales, and the hole edge looks fuzzy and looped rather than cleanly cut, but no clear loop legs or warp-weft crossings resolve at this resolution.\"}",
+      "error": null
+    },
+    {
+      "sample_id": "BDFD9_0003",
+      "filename": "BDFD9_0003.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0008",
+      "filename": "BDFD9_0008.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0009",
+      "filename": "BDFD9_0009.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0010",
+      "filename": "BDFD9_0010.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0015",
+      "filename": "BDFD9_0015.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0017",
+      "filename": "BDFD9_0017.webp",
+      "truth": "knitted",
+      "prediction": "unknown",
+      "correct": false,
+      "latency_ms": null,
+      "cost_usd": null,
+      "raw": "",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    }
+  ],
+  "errors": [
+    {
+      "sample_id": "BDFD9_0003",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0008",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0009",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0010",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0015",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    },
+    {
+      "sample_id": "BDFD9_0017",
+      "error": "opencode-go returned HTTP 400: Upstream request failed: [invalid_request_error] messages.0.content.1.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image"
+    }
+  ],
+  "metrics": {
+    "n": 12,
+    "accuracy": 0.0833,
+    "macro_f1": 0.1429,
+    "per_class": {
+      "woven": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857
+      },
+      "knitted": {
+        "support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion_matrix": {
+      "woven": {
+        "woven": 1,
+        "knitted": 4,
+        "unknown": 1
+      },
+      "knitted": {
+        "woven": 0,
+        "knitted": 0,
+        "unknown": 6
+      }
+    },
+    "unknown_predictions": 7
+  },
+  "mean_latency_ms": 2804,
+  "total_cost_usd": 0.00239
+}
