@@ -1,0 +1,50 @@
+{
+  "id": "denim_jacket",
+  "name": "Denim jacket — twill & overlock",
+  "description": "A six-frame reference set: full garment, two macro denim views, and three seam/construction details. Sourced from Wikimedia Commons with attribution. It is a demonstration sample, not an expert-labelled training example.",
+  "metadata": {
+    "garment_category": "outerwear",
+    "intended_use": "casual denim outerwear",
+    "declared_material": null,
+    "care_label_text": null,
+    "notes": "Wikimedia Commons demonstration set. Fibre composition is not declared, so fibre-dependent finishing remains conditional."
+  },
+  "images": [
+    {
+      "file": "01_full_garment.jpg",
+      "kind": "full_garment",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jean_jacket.jpg",
+      "attribution": "NikosLikomitros, CC0 1.0, via Wikimedia Commons"
+    },
+    {
+      "file": "02_macro_fabric.jpg",
+      "kind": "macro_fabric",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Denim_texture_03.jpg",
+      "attribution": "Nikodem Nijaki, CC BY-SA 3.0, via Wikimedia Commons"
+    },
+    {
+      "file": "03_macro_selvedge.jpg",
+      "kind": "macro_fabric",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Full_Count_Selvedge_ID.jpg",
+      "attribution": "Coldwrld, CC BY-SA 4.0, via Wikimedia Commons"
+    },
+    {
+      "file": "04_seam_overlock.jpg",
+      "kind": "seam_detail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Overlock_4-thread.jpg",
+      "attribution": "Seniorcrochet, public domain, via Wikimedia Commons"
+    },
+    {
+      "file": "05_seam_cuff.jpg",
+      "kind": "seam_detail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Denim_jacket_cuff_closeup.jpg",
+      "attribution": "section215, CC BY 2.0, via Wikimedia Commons"
+    },
+    {
+      "file": "06_seam_3thread.jpg",
+      "kind": "seam_detail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Overlock_3-thread.jpg",
+      "attribution": "Seniorcrochet, public domain, via Wikimedia Commons"
+    }
+  ]
+}

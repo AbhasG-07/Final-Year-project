@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ report.title }} — FabricSpec manufacturing specification</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 20mm 16mm;
+    @top-left {
+      content: "FABRICSPEC";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 2.4pt;
+      color: #8b7bb8;
+    }
+    @top-right {
+      content: "Manufacturing specification · {{ report.analysis_id }}";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7.5pt;
+      color: #7a766c;
+    }
+    @bottom-left {
+      content: "Decision-support draft — not a released production specification";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7pt;
+      color: #9a958a;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7.5pt;
+      color: #7a766c;
+    }
+  }
+  @page cover {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 9.6pt; }
+  body {
+    font-family: "DejaVu Sans", sans-serif;
+    color: #26241f;
+    line-height: 1.5;
+    margin: 0;
+    background: #fbf8f2;
+  }
+  h1, h2, h3 { font-family: "DejaVu Serif", serif; font-weight: 600; color: #23211c; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 6mm; }
+  h2 {
+    font-size: 13.5pt;
+    margin: 9mm 0 3mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.6pt solid #d9d2e8;
+    break-after: avoid;
+  }
+  h3 { font-size: 10.5pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 2.6mm; }
+  .cover {
+    page: cover;
+    height: 297mm;
+    padding: 26mm 22mm;
+    background: #f6f2e9;
+    position: relative;
+  }
+  .cover-band {
+    position: absolute; left: 0; top: 0; width: 9mm; height: 297mm;
+    background: #8b7bb8;
+  }
+  .cover-grid {
+    position: absolute; right: 18mm; top: 24mm; width: 58mm; height: 58mm;
+    background-image:
+      linear-gradient(to right, #d8d1e8 0.5pt, transparent 0.5pt),
+      linear-gradient(to bottom, #d8d1e8 0.5pt, transparent 0.5pt);
+    background-size: 7mm 7mm;
+    opacity: 0.7;
+  }
+  .brand {
+    font-size: 9pt; letter-spacing: 3.4pt; color: #6f648c; font-weight: bold;
+    margin-bottom: 20mm;
+  }
+  .brand span { color: #26241f; }
+  .cover-kicker {
+    display: inline-block; font-size: 7.6pt; letter-spacing: 1.8pt; text-transform: uppercase;
+    color: #6f648c; border: 0.6pt solid #c9bfe0; padding: 2mm 3mm; border-radius: 1mm;
+    margin-bottom: 6mm; background: #efeaf7;
+  }
+  .cover h1 { max-width: 150mm; }
+  .cover-sub { font-size: 11pt; color: #6d685d; max-width: 140mm; margin-top: 4mm; }
+  .cover-meta {
+    margin-top: 26mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 10mm;
+    border-top: 0.6pt solid #d7cfc0; padding-top: 7mm; max-width: 150mm;
+  }
+  .cover-meta dt { font-size: 7.4pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #8a8478; }
+  .cover-meta dd { margin: 1mm 0 0; font-size: 10pt; color: #26241f; }
+  .badge {
+    display: inline-block; padding: 1.4mm 3mm; border-radius: 10mm;
+    background: #efe9f8; color: #5f5185; font-size: 7.6pt; letter-spacing: 0.7pt;
+    text-transform: uppercase; font-weight: bold;
+  }
+  .cover-foot {
+    position: absolute; bottom: 20mm; left: 22mm; right: 22mm;
+    font-size: 7.4pt; color: #8a8478; border-top: 0.5pt solid #ded7c9; padding-top: 3mm;
+  }
+  .section { break-inside: auto; }
+  .lede {
+    font-size: 10.2pt; color: #4c4840; background: #f2eee5; border-left: 2.4pt solid #8b7bb8;
+    padding: 4mm 5mm; margin: 0 0 5mm;
+  }
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 0 0 6mm;
+  }
+  .meta-card {
+    border: 0.5pt solid #ded7c9; background: #fdfbf7; padding: 3mm; border-radius: 1.2mm;
+  }
+  .meta-card .label { font-size: 6.8pt; text-transform: uppercase; letter-spacing: 1pt; color: #8a8478; }
+  .meta-card .value { font-size: 9.6pt; font-weight: bold; margin-top: 1mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.6mm; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 2mm 0 5mm;
+    font-size: 7.9pt; break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th {
+    text-align: left; background: #ede8f4; color: #3f3760; font-size: 7.2pt;
+    letter-spacing: 0.4pt; text-transform: uppercase; padding: 2mm 2.2mm;
+    border-bottom: 0.6pt solid #cfc6e0;
+  }
+  td { padding: 2mm 2.2mm; border-bottom: 0.4pt solid #e5dfd3; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #faf7f1; }
+  .table-title { font-size: 7.6pt; font-weight: bold; color: #5f5185; margin: 3mm 0 1mm; letter-spacing: 0.5pt; }
+  .rule-refs {
+    font-size: 6.9pt; color: #8a8478; margin: -2mm 0 4mm; word-break: break-word;
+  }
+  .note {
+    font-size: 7.6pt; color: #6d685d; background: #f7f3ea; border: 0.4pt solid #e5ddcf;
+    padding: 3mm 4mm; border-radius: 1mm; margin: 3mm 0;
+  }
+  .warn {
+    background: #fbf1e7; border: 0.5pt solid #e5c9a8; color: #6b4a28;
+    padding: 3mm 4mm; border-radius: 1mm; font-size: 8pt; margin: 2mm 0 4mm;
+  }
+  .toc { columns: 2; column-gap: 10mm; padding-left: 0; list-style: none; margin-top: 4mm; }
+  .toc li { font-size: 8.8pt; border-bottom: 0.3pt dotted #d8d0c2; padding: 1.8mm 0; margin: 0; }
+  .toc .n { color: #8b7bb8; font-weight: bold; display: inline-block; width: 8mm; }
+  .sig {
+    margin-top: 10mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm;
+  }
+  .sig div { border-top: 0.5pt solid #b9b1a3; padding-top: 2mm; font-size: 7.6pt; color: #7a7468; }
+  .page-break { break-before: page; }
+  .small { font-size: 7.6pt; color: #7a7468; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band"></div>
+  <div class="cover-grid"></div>
+  <div class="brand">FABRIC<span>SPEC</span></div>
+  <div class="cover-kicker">Manufacturing specification · decision support</div>
+  <h1>{{ report.title }}</h1>
+  <div class="cover-sub">A structured textile manufacturing specification generated from garment photographs by a hosted multimodal classifier and a deterministic engineering rule engine.</div>
+  <dl class="cover-meta">
+    <div><dt>Report ID</dt><dd>{{ report.analysis_id }}</dd></div>
+    <div><dt>Generated</dt><dd>{{ report.generated_at.strftime('%d %B %Y, %H:%M UTC') }}</dd></div>
+    <div><dt>Status</dt><dd><span class="badge">Draft for expert review</span></dd></div>
+    <div><dt>Vision model</dt><dd>{{ report.model.model_id }}</dd></div>
+    <div><dt>Rule engine</dt><dd>v{{ rules.engine_version }} · {{ report.rule_ids|length }} rules fired</dd></div>
+    <div><dt>Fibre identification</dt><dd>Not in scope</dd></div>
+  </dl>
+  <div class="cover-foot">
+    {{ report.disclaimer }}
+    {% if report.is_fixture %}<br><strong>Demonstration fixture: no model inference was performed.</strong>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Contents</h2>
+  <ul class="toc">
+    {% for section in report.sections %}
+    <li><span class="n">{{ '%02d'|format(loop.index) }}</span>{{ section.title }}</li>
+    {% endfor %}
+  </ul>
+  <div class="note">
+    This document is assembled programmatically from validated classification fields and rule-engine output.
+    The executive summary may be language-model polished from a closed fact sheet; it cannot alter technical
+    recommendations. Every recommendation carries a rule ID for audit.
+  </div>
+</section>
+
+{% for section in report.sections %}
+<section class="section">
+  <h2>{{ section.title }}</h2>
+  {% if section.id == 'executive_summary' %}
+  <div class="lede">{{ section.body[0] if section.body else report.executive_summary }}</div>
+  {% else %}
+    {% for para in section.body %}
+      {% if para %}<p>{{ para }}</p>{% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if section.bullets %}
+  <ul>
+    {% for item in section.bullets %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% for table in section.tables %}
+    {% if table.title %}<div class="table-title">{{ table.title }}</div>{% endif %}
+    <table>
+      <thead><tr>{% for col in table.columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+
+  {% if section.rule_refs %}
+  <div class="rule-refs">Rule trace: {{ section.rule_refs|join(' · ') }}</div>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section class="section page-break">
+  <h2>Release control</h2>
+  <div class="warn">
+    This is a decision-support draft. It must not be released to production without:
+    verified fibre composition, a measured fabric specification, a seam trial, a finishing trial,
+    and sign-off by a qualified textile engineer.
+  </div>
+  <div class="sig">
+    <div>Prepared by (textile engineer)</div>
+    <div>Date</div>
+    <div>Reviewed by (production / QA)</div>
+    <div>Date</div>
+  </div>
+  <p class="small" style="margin-top:10mm">
+    Generated by FabricSpec {{ settings.app_version }} · schema {{ settings.schema_version }} ·
+    rule engine {{ rules.engine_version }} · report format {{ report.report_version }}.
+    Vision model: {{ report.model.provider }} / {{ report.model.model_id }}, prompt {{ report.model.prompt_version }}.
+    Narrative source: {{ report.narrative_source }}.
+  </p>
+  {% if report.is_fixture %}
+  <div class="warn">This report was produced from a demonstration fixture. It is not the output of a hosted model.</div>
+  {% endif %}
+</section>
+
+</body>
+</html>

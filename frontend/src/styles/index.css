@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #f7f3eb;
+    --ink: #26241f;
+    --lilac: #8b7bb8;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(139, 123, 184, 0.12), transparent 40%),
+      radial-gradient(circle at 90% 0%, rgba(201, 185, 154, 0.12), transparent 34%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: #d9cff0;
+    color: #26241f;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-faint;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b7bb8;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .panel {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+
+  .panel-quiet {
+    @apply rounded-card border border-line/80 bg-paper/60;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.22em] text-faint;
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-[-0.015em] text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-bold transition
+      disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-graphite active:scale-[0.99];
+  }
+
+  .btn-lilac {
+    @apply btn bg-lilac-deep text-white hover:bg-[#5f5185] active:scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:border-lilac/60 hover:bg-lilac-mist;
+  }
+
+  .btn-ghost {
+    @apply btn text-muted hover:bg-lilac-mist hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border border-rust/25 bg-rust-soft text-rust hover:bg-[#f2ded1];
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[13.5px] text-ink
+      transition placeholder:text-faint focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/15;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .hint {
+    @apply mt-1.5 text-[11.5px] leading-relaxed text-faint;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em];
+  }
+
+  .chip-neutral {
+    @apply chip border-line bg-paper text-muted;
+  }
+
+  .chip-lilac {
+    @apply chip border-lilac/25 bg-lilac-soft text-lilac-deep;
+  }
+
+  .chip-ok {
+    @apply chip border-olive/25 bg-olive-soft text-olive;
+  }
+
+  .chip-warn {
+    @apply chip border-rust/25 bg-rust-soft text-rust;
+  }
+
+  .rule {
+    @apply border-t border-line/80;
+  }
+
+  .textile-grid {
+    background-image:
+      linear-gradient(to right, rgba(139, 123, 184, 0.13) 0.5px, transparent 0.5px),
+      linear-gradient(to bottom, rgba(139, 123, 184, 0.13) 0.5px, transparent 0.5px);
+    background-size: 18px 18px;
+  }
+
+  .prose-report p {
+    @apply mb-3 text-[13.5px] leading-7 text-graphite;
+  }
+
+  .prose-report li {
+    @apply mb-1.5 text-[13px] leading-6 text-graphite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .fade-up {
+    animation: fade-up 0.45s ease both;
+  }
+  .fade-in {
+    animation: fade-in 0.3s ease both;
+  }
+  .pulse-soft {
+    animation: pulse-soft 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
