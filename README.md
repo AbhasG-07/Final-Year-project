@@ -72,6 +72,18 @@ The System page has a **“Open on a phone / judge QR”** card: enter the deplo
 the QR, put it on a slide, and judges can scan it to open the live app. For a local demo, run
 `uvicorn --host 0.0.0.0`, use the laptop LAN IP, and generate the QR for that address.
 
+### One-command LAN demo (laptop + phone QR)
+
+With `.env` configured and the frontend built:
+
+```bash
+bash scripts/run_lan_demo.sh
+```
+
+It starts FastAPI on `0.0.0.0:8000`, prints the laptop and phone URLs, writes a 660 px QR to
+`~/Desktop/fabricspec-lan-qr.png`, and opens the app + QR on the laptop. The phone must be on the
+same Wi-Fi. Stop with `kill $(cat /tmp/fabricspec-uvicorn.pid)`.
+
 ## Quick start
 
 ### 1. Prerequisites
