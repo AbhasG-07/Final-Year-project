@@ -1,6 +1,6 @@
 import { AlertCircle, ImageOff } from "lucide-react";
 import type { ImageAsset, PropertyAssessment } from "../types/api";
-import { humanize } from "../lib/format";
+import { humanize, sanitizeModelText } from "../lib/format";
 import { ClassificationStatusChip, ConfidenceBadge, ReviewChip } from "./StatusChips";
 import { ImageStrip } from "./Lightbox";
 
@@ -41,7 +41,7 @@ export function PropertyCard({
       </div>
 
       {property.rationale && (
-        <p className="mt-3 text-[12px] leading-relaxed text-muted">{property.rationale}</p>
+        <p className="mt-3 text-[12px] leading-relaxed text-muted">{sanitizeModelText(property.rationale)}</p>
       )}
 
       {property.evidence.length > 0 && (
@@ -50,7 +50,7 @@ export function PropertyCard({
             <div key={index} className="rounded-lg border border-line/80 bg-paper/60 px-3 py-2">
               <p className="text-[11.5px] leading-relaxed text-graphite">
                 <span className="mr-1.5 font-bold text-lilac-deep">Evidence</span>
-                {evidence.observation}
+                {sanitizeModelText(evidence.observation)}
               </p>
             </div>
           ))}
@@ -70,7 +70,7 @@ export function PropertyCard({
             <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8a7649]">Missing information</p>
             <ul className="mt-0.5 list-disc space-y-0.5 pl-3.5 text-[11px] leading-relaxed text-[#6b5630]">
               {property.missing_information.map((item, index) => (
-                <li key={index}>{item}</li>
+                <li key={index}>{sanitizeModelText(item)}</li>
               ))}
             </ul>
           </div>
@@ -119,13 +119,13 @@ export function StitchCard({
           <span className="font-bold text-graphite">Locations:</span> {stitch.locations.join(", ")}
         </p>
       )}
-      {stitch.rationale && <p className="mt-2 text-[12px] leading-relaxed text-muted">{stitch.rationale}</p>}
+      {stitch.rationale && <p className="mt-2 text-[12px] leading-relaxed text-muted">{sanitizeModelText(stitch.rationale)}</p>}
       {stitch.evidence.length > 0 && (
         <div className="mt-3 space-y-2">
           {stitch.evidence.map((evidence, index) => (
             <p key={index} className="rounded-lg border border-line/80 bg-paper/60 px-3 py-2 text-[11.5px] leading-relaxed">
               <span className="mr-1.5 font-bold text-lilac-deep">Evidence</span>
-              {evidence.observation}
+              {sanitizeModelText(evidence.observation)}
             </p>
           ))}
         </div>

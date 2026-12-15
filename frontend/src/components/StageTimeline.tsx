@@ -1,6 +1,6 @@
 import { Check, CircleDashed, Loader2, X } from "lucide-react";
 import type { PipelineStages, StageState } from "../types/api";
-import { formatRelative } from "../lib/format";
+import { formatRelative, sanitizeModelText } from "../lib/format";
 
 function StageIcon({ stage }: { stage: StageState }) {
   if (stage.status === "complete") return <Check size={14} strokeWidth={3} />;
@@ -50,9 +50,9 @@ export function StageTimeline({
             </div>
             <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
               {stage.error
-                ? stage.error
+                ? sanitizeModelText(stage.error)
                 : stage.message
-                  ? stage.message
+                  ? sanitizeModelText(stage.message)
                   : stage.status === "running"
                     ? "Working…"
                     : stage.status === "complete"

@@ -86,7 +86,7 @@ export default function OverviewPage() {
             {[
               ["Created", formatDate(record.created_at)],
               ["Updated", formatDate(record.updated_at)],
-              ["Model", record.model_id ?? "—"],
+              ["Inference", record.is_fixture ? "Demonstration fixture" : "Hosted multimodal model"],
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg border border-line bg-paper/60 px-3 py-2">
                 <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-faint">{label}</div>
@@ -172,11 +172,13 @@ export default function OverviewPage() {
           <dl className="mt-2 space-y-1.5 text-[10.5px]">
             <div className="flex justify-between gap-3">
               <dt className="text-faint">Provider</dt>
-              <dd className="font-semibold text-graphite">{record.provider ?? "—"}</dd>
+              <dd className="font-semibold text-graphite">
+                {record.is_fixture ? "Demonstration fixture" : record.provider ? "Provider configured" : "Not configured"}
+              </dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-faint">Model</dt>
-              <dd className="max-w-[55%] truncate text-right font-semibold text-graphite">{record.model_id ?? "—"}</dd>
+              <dd className="max-w-[55%] truncate text-right font-semibold text-graphite">Hosted multimodal model</dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-faint">Analysis ID</dt>

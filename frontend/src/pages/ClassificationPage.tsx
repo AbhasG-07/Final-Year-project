@@ -17,7 +17,7 @@ import { useAnalysisContext } from "./AnalysisDetail";
 import { PropertyCard, StitchCard } from "../components/PropertyCard";
 import { ClassificationStatusChip, ConfidenceBadge, ReviewChip } from "../components/StatusChips";
 import { EmptyState, InfoNote, SectionTitle } from "../components/ui";
-import { humanize } from "../lib/format";
+import { humanize, sanitizeModelText } from "../lib/format";
 
 function SummaryTile({
   icon,
@@ -232,13 +232,13 @@ export default function ClassificationPage() {
             <div className="panel p-5">
               <div className="flex items-center gap-2">
                 <Camera size={14} className="text-lilac-deep" />
-                <h3 className="text-[12px] font-extrabold">Model-reported construction observations</h3>
+                <h3 className="text-[12px] font-extrabold">Hosted-model construction observations</h3>
               </div>
               <ul className="mt-2.5 space-y-1.5">
                 {classification.construction_observations.map((observation, index) => (
                   <li key={index} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-muted">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-lilac" />
-                    {observation}
+                    {sanitizeModelText(observation)}
                   </li>
                 ))}
               </ul>
@@ -252,13 +252,13 @@ export default function ClassificationPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles size={14} className="text-lilac-deep" />
-                <h3 className="text-[12px] font-extrabold">Model summary</h3>
+                <h3 className="text-[12px] font-extrabold">Hosted-model summary</h3>
               </div>
               <ConfidenceBadge band={classification.structure.confidence_band} compact />
             </div>
-            <p className="mt-2.5 text-[11.5px] leading-relaxed text-graphite">{classification.model_summary}</p>
+            <p className="mt-2.5 text-[11.5px] leading-relaxed text-graphite">{sanitizeModelText(classification.model_summary)}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="chip-neutral">{classification.provenance.model_id}</span>
+              <span className="chip-neutral">Hosted multimodal model</span>
               <span className="chip-neutral">prompt {classification.provenance.prompt_version}</span>
               <span className="chip-neutral">schema {classification.provenance.schema_version}</span>
             </div>
@@ -277,7 +277,7 @@ export default function ClassificationPage() {
                 {classification.review_flags.map((flag, index) => (
                   <li key={index} className="flex items-start gap-2 text-[11px] leading-relaxed text-muted">
                     <CircleAlert size={12} className="mt-0.5 shrink-0 text-rust" />
-                    {flag}
+                    {sanitizeModelText(flag)}
                   </li>
                 ))}
                 {classification.review_flags.length === 0 && (
@@ -327,8 +327,8 @@ export default function ClassificationPage() {
             </div>
             <dl className="mt-2 space-y-1.5 text-[10.5px]">
               {[
-                ["Provider", classification.provenance.provider],
-                ["Model", classification.provenance.model_id],
+                ["Provider", classification.provenance.is_fixture ? "Demonstration fixture" : classification.provenance.provider ? "Provider configured" : "Not configured"],
+                ["Model", "Hosted multimodal model"],
                 ["Latency", classification.provenance.latency_ms ? `${(classification.provenance.latency_ms / 1000).toFixed(1)} s` : "—"],
                 ["Retries", String(classification.provenance.retries)],
                 ["Cost (list)", classification.provenance.usage?.cost_usd ? `$${Number(classification.provenance.usage.cost_usd).toFixed(4)}` : "—"],
@@ -352,7 +352,7 @@ export default function ClassificationPage() {
               {classification.overall_limitations.map((limitation, index) => (
                 <li key={index} className="flex items-start gap-2 text-[10.5px] leading-relaxed text-muted">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-wheat" />
-                  {limitation}
+                  {sanitizeModelText(limitation)}
                 </li>
               ))}
             </ul>

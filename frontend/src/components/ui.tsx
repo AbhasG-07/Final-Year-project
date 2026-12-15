@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { sanitizeModelText } from "../lib/format";
 
 export function ErrorBanner({
   message,
@@ -16,7 +17,7 @@ export function ErrorBanner({
       <AlertTriangle size={16} className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="font-bold">Something needs attention</p>
-        <p className="mt-0.5 leading-relaxed">{message}</p>
+        <p className="mt-0.5 leading-relaxed">{sanitizeModelText(message)}</p>
       </div>
       <div className="flex items-center gap-2">
         {action}

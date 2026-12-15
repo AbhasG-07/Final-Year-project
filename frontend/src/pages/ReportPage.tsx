@@ -12,7 +12,7 @@ import {
 import { useAnalysisContext } from "./AnalysisDetail";
 import { EmptyState, InfoNote } from "../components/ui";
 import { api } from "../services/api";
-import { formatDate, humanize } from "../lib/format";
+import { formatDate, humanize, sanitizeModelText } from "../lib/format";
 
 export default function ReportPage() {
   const { record } = useAnalysisContext();
@@ -64,7 +64,7 @@ export default function ReportPage() {
                     <span className="font-mono text-[9px] font-bold text-lilac">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span>{section.title.replace(/^\d+\.\s*/, "")}</span>
+                    <span>{sanitizeModelText(section.title.replace(/^\d+\.\s*/, ""))}</span>
                   </a>
                 </li>
               ))}
@@ -95,10 +95,10 @@ export default function ReportPage() {
               {report.is_fixture && <span className="chip-warn">Fixture</span>}
             </div>
             <h1 className="display mt-3 max-w-[30ch] text-[30px] leading-[1.05] sm:text-[36px]">
-              {report.title}
+              {sanitizeModelText(report.title)}
             </h1>
             <p className="mt-2 text-[11.5px] text-muted">
-              Generated {formatDate(report.generated_at)} · {String((report.model as Record<string, unknown>).provider ?? "")} / {String((report.model as Record<string, unknown>).model_id ?? "")}
+              Generated {formatDate(report.generated_at)} · {report.is_fixture ? "Demonstration fixture" : "Hosted inference"}
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-[10px]">
               <span className="rounded-full border border-line bg-surface px-2.5 py-1 font-semibold text-muted">
@@ -121,17 +121,21 @@ export default function ReportPage() {
                 <span className="font-mono text-[10px] font-bold text-lilac">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h2 className="display text-[22px] leading-tight">{section.title.replace(/^\d+\.\s*/, "")}</h2>
+                <h2 className="display text-[22px] leading-tight">
+                  {sanitizeModelText(section.title.replace(/^\d+\.\s*/, ""))}
+                </h2>
               </div>
 
               {section.id === "executive_summary" ? (
                 <div className="rounded-xl border border-lilac/15 bg-lilac-mist px-5 py-4">
-                  <p className="text-[13px] leading-7 text-graphite">{section.body[0] ?? report.executive_summary}</p>
+                  <p className="text-[13px] leading-7 text-graphite">
+                    {sanitizeModelText(section.body[0] ?? report.executive_summary)}
+                  </p>
                 </div>
               ) : (
                 section.body.map((paragraph, paragraphIndex) => (
                   <p key={paragraphIndex} className="mb-3 text-[12.5px] leading-7 text-graphite">
-                    {paragraph}
+                    {sanitizeModelText(paragraph)}
                   </p>
                 ))
               )}
@@ -141,7 +145,7 @@ export default function ReportPage() {
                   {section.bullets.map((item, bulletIndex) => (
                     <li key={bulletIndex} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-muted">
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-lilac" />
-                      {item}
+                      {sanitizeModelText(item)}
                     </li>
                   ))}
                 </ul>
@@ -151,7 +155,7 @@ export default function ReportPage() {
                 <div key={tableIndex} className="my-4">
                   {table.title && (
                     <div className="mb-1.5 text-[9.5px] font-bold uppercase tracking-[0.13em] text-lilac-deep">
-                      {table.title}
+                      {sanitizeModelText(table.title)}
                     </div>
                   )}
                   <div className="overflow-x-auto rounded-xl border border-line">
@@ -163,7 +167,7 @@ export default function ReportPage() {
                               key={column}
                               className="border-b border-line px-3 py-2 text-[9px] font-bold uppercase tracking-[0.1em] text-faint"
                             >
-                              {column}
+                              {sanitizeModelText(column)}
                             </th>
                           ))}
                         </tr>
@@ -173,7 +177,7 @@ export default function ReportPage() {
                           <tr key={rowIndex} className="border-b border-line/70 last:border-0 odd:bg-surface even:bg-paper/30">
                             {row.map((cell, cellIndex) => (
                               <td key={cellIndex} className="px-3 py-2 align-top text-[10.5px] leading-relaxed text-graphite">
-                                {cell}
+                                {sanitizeModelText(cell)}
                               </td>
                             ))}
                           </tr>
@@ -186,7 +190,7 @@ export default function ReportPage() {
 
               {section.rule_refs.length > 0 && (
                 <p className="text-[9px] leading-relaxed text-faint">
-                  Rule trace: {section.rule_refs.join(" · ")}
+                  Rule trace: {sanitizeModelText(section.rule_refs.join(" · "))}
                 </p>
               )}
             </section>
@@ -197,15 +201,15 @@ export default function ReportPage() {
               <Info size={14} className="mt-0.5 shrink-0 text-wheat" />
               <div>
                 <p className="text-[11px] font-bold text-[#6b5630]">Decision support, not a released specification</p>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-[#7d6a45]">{report.disclaimer}</p>
+                <p className="mt-1 text-[10.5px] leading-relaxed text-[#7d6a45]">{sanitizeModelText(report.disclaimer)}</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-[9.5px] text-faint">
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck size={11} /> Rule engine v{record.rules?.engine_version ?? "—"}
               </span>
-              <span>Schema {String((report.model as Record<string, unknown>).schema_version ?? "—")}</span>
-              <span>Prompt {String((report.model as Record<string, unknown>).prompt_version ?? "—")}</span>
+              <span>Schema {sanitizeModelText(String((report.model as Record<string, unknown>).schema_version ?? "—"))}</span>
+              <span>Prompt {sanitizeModelText(String((report.model as Record<string, unknown>).prompt_version ?? "—"))}</span>
               <span>{humanize(report.status)}</span>
             </div>
           </div>

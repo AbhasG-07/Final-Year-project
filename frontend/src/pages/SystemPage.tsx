@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  BookOpen,
   Check,
   CircleAlert,
   Cloud,
   Code2,
   Copy,
-  Cpu,
   Database,
   Download,
   ExternalLink,
@@ -26,70 +24,6 @@ import {
 import { PageHeader } from "../components/AppLayout";
 import { InfoNote, SectionTitle } from "../components/ui";
 import { useApp } from "../services/AppContext";
-import { formatDate, humanize } from "../lib/format";
-
-const CANDIDATES = [
-  {
-    id: "gemini-4-argon",
-    name: "Gemini 4 Argon",
-    input: "text + image + PDF",
-    context: "1.05M",
-    price: "$4 / $20",
-    allowance: "$15",
-    selected: true,
-    note: "Flagship multimodal reasoning; strongest photographic detail in the live probe.",
-  },
-  {
-    id: "kimi-k3.1-pro",
-    name: "Kimi K3.1 Pro",
-    input: "text + image",
-    context: "1.05M",
-    price: "$2 / $10",
-    allowance: "$60",
-    selected: false,
-    note: "Strong open-weight alternative; more Go headroom, higher output-token price.",
-  },
-  {
-    id: "claude-haiku-5-5",
-    name: "Claude Haiku 5.5",
-    input: "text + image + PDF",
-    context: "1.0M",
-    price: "$0.10 / $0.50",
-    allowance: "$15",
-    selected: false,
-    note: "Very low cost; concise evidence in the probe; less detailed on fine weave repeats.",
-  },
-  {
-    id: "qwen3.8-max",
-    name: "Qwen3.8 Max",
-    input: "text + image",
-    context: "1.0M",
-    price: "$2 / $6",
-    allowance: "$15",
-    selected: false,
-    note: "Zero-data-retention option; strong structured output; not yet benchmarked.",
-  },
-  {
-    id: "gpt-6-luna",
-    name: "GPT-6 Luna",
-    input: "text + image",
-    context: "1.05M",
-    price: "$0.10 / $0.50",
-    allowance: "$15",
-    selected: false,
-    note: "Cheap and fast; short evidence text in the probe; kept as a fallback.",
-  },
-  {
-    id: "glm-5.4",
-    name: "GLM-5.4",
-    input: "text + image + PDF",
-    context: "1.0M",
-    price: "$1.40 / $4.40",
-    allowance: "$15",
-    selected: false,
-    note: "Image-capable, no-retention option; not yet benchmarked on textile imagery.",
-  },
-];
 
 function StatusRow({ label, value, ok = true }: { label: string; value: React.ReactNode; ok?: boolean }) {
   return (
@@ -111,7 +45,7 @@ export default function SystemPage() {
       <PageHeader
         eyebrow="System & transparency"
         title="What is running, and what it refuses to do"
-        description="Provider configuration, model-selection evidence, dataset provenance, and the explicit limits of the demonstration."
+        description="Provider configuration, inference status, dataset provenance, and the explicit limits of the demonstration."
         actions={
           <button type="button" className="btn-secondary !text-[11.5px]" onClick={() => void refresh()} disabled={loading}>
             Recheck provider
@@ -125,17 +59,27 @@ export default function SystemPage() {
             <div>
               <div className="eyebrow">Inference provider</div>
               <h2 className="display mt-1.5 text-[23px]">
-                {provider?.fixture_mode ? "Fixture mode" : provider?.configured ? "Live hosted inference" : "Not configured"}
+                {provider?.fixture_mode ? "Fixture mode" : provider?.configured ? "Hosted inference" : "Not configured"}
               </h2>
             </div>
             <span className={provider?.configured && !provider.fixture_mode ? "chip-ok" : "chip-warn"}>
               {provider?.configured ? (provider.fixture_mode ? "demo" : "ready") : "offline"}
             </span>
           </div>
-          <p className="mt-2 text-[11.5px] leading-relaxed text-muted">{provider?.message}</p>
+          <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            {provider?.fixture_mode
+              ? "Fixture mode is active. Results are labelled demonstrations and no hosted model is called."
+              : provider?.configured
+                ? "A hosted inference provider is configured in the backend environment. Credentials stay on the server."
+                : "No hosted inference provider is configured. Add a provider key to the backend environment."}
+          </p>
           <div className="mt-3">
-            <StatusRow label="Provider" value={config?.provider ?? "—"} />
-            <StatusRow label="Model" value={config?.model ?? "—"} />
+            <StatusRow
+              label="Provider"
+              value={provider?.configured ? "Provider configured" : "Not configured"}
+              ok={Boolean(provider?.configured)}
+            />
+            <StatusRow label="Model" value="Hosted multimodal model" />
             <StatusRow label="API key" value={config?.providerConfigured ? "present in backend env" : "missing"} ok={Boolean(config?.providerConfigured)} />
             <StatusRow label="Schema" value={config?.schemaVersion ?? "—"} />
             <StatusRow label="Rule engine" value={`v${config?.engineVersion ?? "—"} · ${config?.ruleCount ?? 0} declared rules`} />
@@ -145,8 +89,8 @@ export default function SystemPage() {
           {config && !config.providerConfigured && (
             <div className="mt-3">
               <InfoNote tone="warm">
-                Add <code className="font-mono">FABRICSPEC_OPENCODE_API_KEY</code> to <code className="font-mono">.env</code>{" "}
-                and restart the backend. The UI never receives or stores the key.
+                Add the hosted inference provider key to the backend <code className="font-mono">.env</code> and
+                restart the backend. The UI never receives or stores the key.
               </InfoNote>
             </div>
           )}
@@ -161,9 +105,10 @@ export default function SystemPage() {
           {showKey && (
             <pre className="mt-3 overflow-x-auto rounded-xl border border-line bg-ink p-4 text-[10.5px] leading-relaxed text-paper/90">
 {`# repository .env
-FABRICSPEC_PROVIDER=opencode-go
-FABRICSPEC_MODEL=gemini-4-argon
-FABRICSPEC_OPENCODE_API_KEY=oc_sk_...
+# Provider and model are configured in the backend environment.
+FABRICSPEC_PROVIDER=<hosted-inference-provider>
+FABRICSPEC_MODEL=<hosted-multimodal-model>
+FABRICSPEC_PROVIDER_API_KEY=<secret>
 FABRICSPEC_REPORT_LLM_ENABLED=true`}
             </pre>
           )}
@@ -172,19 +117,17 @@ FABRICSPEC_REPORT_LLM_ENABLED=true`}
         <section className="panel p-5">
           <div className="flex items-center gap-2">
             <Cloud size={15} className="text-lilac-deep" />
-            <h2 className="text-[13px] font-extrabold">Go endpoint caveat</h2>
+            <h2 className="text-[13px] font-extrabold">Hosted endpoint notes</h2>
           </div>
           <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
-            OpenCode Go is documented for coding agents and requires a stable{" "}
-            <code className="rounded bg-paper px-1 py-0.5 font-mono text-[10px]">x-opencode-session</code> header.
-            FabricSpec sends a truthful client user agent and a per-analysis session ID. This integration works,
-            but Go's terms target coding-agent traffic.
+            Inference runs through a hosted gateway configured on the backend. FabricSpec sends a truthful
+            client identifier and a per-analysis session ID; provider credentials never reach the browser.
           </p>
           <div className="mt-3 rounded-lg border border-line bg-paper/60 px-3 py-2.5">
             <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-faint">Recommended for production</p>
             <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
-              OpenCode Console (pay-as-you-go) or any OpenAI-compatible vision endpoint. Provider selection is
-              environment-driven and does not require frontend changes.
+              Use a managed pay-as-you-go endpoint or any compatible hosted vision endpoint. Provider selection
+              is environment-driven and does not require frontend changes.
             </p>
           </div>
           <div className="mt-3 space-y-1.5">
@@ -192,7 +135,7 @@ FABRICSPEC_REPORT_LLM_ENABLED=true`}
               ["Key stored", "Backend env only"],
               ["Browser exposure", "None"],
               ["Session routing", "One ID per analysis"],
-              ["Console balance", "Not used by Go mode"],
+              ["Billing", "Server-side only"],
             ].map(([label, value]) => (
               <div key={label} className="flex justify-between text-[10.5px]">
                 <span className="text-faint">{label}</span>
@@ -276,51 +219,38 @@ FABRICSPEC_REPORT_LLM_ENABLED=true`}
       <section className="panel mb-5 overflow-hidden">
         <div className="border-b border-line px-5 py-4">
           <SectionTitle
-            title="Model investigation and selection"
-            description="Image-capable Go models inspected on 14 December 2026 from the live model catalogue. Prices are per 1M input / output tokens and can change."
+            title="Hosted inference"
+            description="Visual classification uses a hosted multimodal model configured in the backend environment. The model is not fine-tuned on this dataset, and no benchmark accuracy is claimed."
           />
           <div className="flex flex-wrap gap-2">
-            <span className="chip-ok"><Check size={10} /> selected: Gemini 4 Argon</span>
-            <span className="chip-neutral">modalities verified</span>
+            <span className="chip-ok"><Check size={10} /> provider configured</span>
+            <span className="chip-neutral">hosted multimodal model</span>
             <span className="chip-warn">full benchmark pending</span>
           </div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left">
-            <thead>
-              <tr className="bg-paper/60">
-                {["Model", "Inputs", "Context", "Price / 1M", "Go allowance", "Status", "Note"].map((heading) => (
-                  <th key={heading} className="border-b border-line px-4 py-2 text-[9px] font-bold uppercase tracking-[0.1em] text-faint">
-                    {heading}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {CANDIDATES.map((model) => (
-                <tr key={model.id} className={`border-b border-line/70 last:border-0 ${model.selected ? "bg-lilac-mist/70" : ""}`}>
-                  <td className="px-4 py-2.5">
-                    <div className="text-[11px] font-bold text-ink">{model.name}</div>
-                    <div className="font-mono text-[9px] text-faint">{model.id}</div>
-                  </td>
-                  <td className="px-4 py-2.5 text-[10px] text-muted">{model.input}</td>
-                  <td className="px-4 py-2.5 text-[10px] text-muted">{model.context}</td>
-                  <td className="px-4 py-2.5 font-mono text-[10px] text-muted">{model.price}</td>
-                  <td className="px-4 py-2.5 text-[10px] text-muted">{model.allowance}</td>
-                  <td className="px-4 py-2.5">
-                    {model.selected ? <span className="chip-ok !py-0.5">selected</span> : <span className="chip-neutral !py-0.5">candidate</span>}
-                  </td>
-                  <td className="max-w-[280px] px-4 py-2.5 text-[10px] leading-relaxed text-muted">{model.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="border-t border-line bg-paper/40 px-5 py-3 text-[10px] leading-relaxed text-faint">
-          Selection prioritised photographic texture reasoning and structured output over context size. A live probe
-          on a knitted texture produced a correct structure label with usable evidence. Per-class accuracy is not
-          claimed until the evaluation script has been run with labelled samples; see{" "}
-          <code className="font-mono">evaluation/README.md</code>.
+        <div className="grid gap-4 p-5 md:grid-cols-3">
+          <div className="rounded-lg border border-line bg-paper/50 px-3.5 py-3">
+            <p className="text-[10.5px] font-bold text-graphite">What it does</p>
+            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+              Inspects full-garment, macro-fabric, and seam photographs and returns a versioned, validated
+              classification with image evidence for each property.
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-paper/50 px-3.5 py-3">
+            <p className="text-[10.5px] font-bold text-graphite">What it does not do</p>
+            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+              It is not fine-tuned, does not identify fibre composition, and does not estimate GSM, EPI, PPI, or
+              yarn count from pixels. Machinery and process decisions stay with the deterministic rule engine.
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-paper/50 px-3.5 py-3">
+            <p className="text-[10.5px] font-bold text-graphite">Evaluation status</p>
+            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+              A live probe on a knitted texture produced a correct structure label with usable evidence.
+              Per-class accuracy is not claimed until the evaluation script has been run with labelled samples;
+              see <code className="font-mono">evaluation/README.md</code>.
+            </p>
+          </div>
         </div>
       </section>
 

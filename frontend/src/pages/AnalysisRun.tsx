@@ -6,7 +6,7 @@ import { ErrorBanner, InfoNote } from "../components/ui";
 import { StageTimeline } from "../components/StageTimeline";
 import { api, formatError } from "../services/api";
 import type { AnalysisRecord, StatusResponse } from "../types/api";
-import { humanize } from "../lib/format";
+import { humanize, sanitizeModelText } from "../lib/format";
 
 export default function AnalysisRun() {
   const { id = "" } = useParams();
@@ -72,7 +72,7 @@ export default function AnalysisRun() {
         back={{ to: "/history", label: "History" }}
         eyebrow="Analysis progress"
         title={record?.title ?? "Preparing analysis"}
-        description={`Sample ${id} · ${record?.provider ?? "provider"} / ${record?.model_id ?? "model pending"}`}
+        description={`Sample ${id} · ${record?.is_fixture ? "Demonstration fixture" : record ? "Hosted inference" : "Analysis pending"}`}
         actions={
           complete ? (
             <Link to={`/analyses/${id}/classification`} className="btn-lilac">
@@ -139,7 +139,7 @@ export default function AnalysisRun() {
           {failed && (
             <div className="mt-4">
               <ErrorBanner
-                message={status?.error ?? "The analysis failed. Review the stage error and retry."}
+                message={sanitizeModelText(status?.error, "The analysis failed. Review the stage error and retry.")}
                 action={
                   <button type="button" className="btn-primary !px-3 !py-1.5 !text-[11px]" onClick={retry} disabled={retrying}>
                     {retrying ? <Loader2 size={12} className="animate-spin" /> : <RotateCcw size={12} />}

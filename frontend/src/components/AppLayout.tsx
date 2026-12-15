@@ -25,7 +25,7 @@ const NAV = [
 ];
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
-  const { provider, config } = useApp();
+  const { provider } = useApp();
   const location = useLocation();
   return (
     <div className="flex h-full flex-col">
@@ -101,13 +101,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           />
         </div>
         <div className="mt-2 truncate text-[11.5px] font-bold text-graphite">
-          {config?.model ?? "Loading model…"}
+          {provider?.fixture_mode ? "Fixture mode" : provider?.configured ? "Hosted inference" : "Not configured"}
         </div>
         <div className="mt-0.5 truncate text-[10px] text-faint">
           {provider?.configured
             ? provider.fixture_mode
-              ? "Fixture mode — labelled demo"
-              : `${config?.provider ?? "provider"} · live`
+              ? "Labelled demonstration"
+              : "Provider configured"
             : "Key not configured"}
         </div>
         <Link
@@ -180,7 +180,7 @@ export function AppLayout() {
               <CircleAlert size={14} className="shrink-0" />
               <span className="font-semibold">Inference is not configured.</span>
               <span className="text-[#7d6a45]">
-                The app will not fabricate predictions. Add an OpenCode Go key to the backend environment.
+                The app will not fabricate predictions. Add a hosted inference provider key to the backend environment.
               </span>
               <Link to="/system" className="ml-auto font-bold text-[#6b5630]">
                 Setup <span aria-hidden="true">→</span>

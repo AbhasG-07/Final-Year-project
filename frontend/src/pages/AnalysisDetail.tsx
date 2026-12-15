@@ -8,7 +8,7 @@ import { ErrorBanner, LoadingPanel } from "../components/ui";
 import { Lightbox } from "../components/Lightbox";
 import { api, formatError } from "../services/api";
 import type { AnalysisRecord } from "../types/api";
-import { formatDate, humanize } from "../lib/format";
+import { formatDate, humanize, sanitizeModelText } from "../lib/format";
 
 export interface AnalysisContextValue {
   record: AnalysisRecord;
@@ -115,7 +115,7 @@ export default function AnalysisDetail() {
         back={{ to: "/history", label: "History" }}
         eyebrow="Garment analysis"
         title={record.title}
-        description={`${record.images.length} images · created ${formatDate(record.created_at)} · ${record.provider ?? "provider"} / ${record.model_id ?? "model"}`}
+        description={`${record.images.length} images · created ${formatDate(record.created_at)} · ${record.is_fixture ? "Demonstration fixture" : "Hosted inference"}`}
         actions={
           <>
             <AnalysisStatusChip status={record.status} />
@@ -146,7 +146,7 @@ export default function AnalysisDetail() {
       {record.status === "failed" && (
         <div className="mb-5">
           <ErrorBanner
-            message={`${record.failed_stage ? `Stage “${humanize(record.failed_stage)}” failed. ` : ""}${record.error ?? "Unknown error."}`}
+            message={sanitizeModelText(`${record.failed_stage ? `Stage “${humanize(record.failed_stage)}” failed. ` : ""}${record.error ?? "Unknown error."}`)}
             action={<button type="button" className="btn-primary !px-3 !py-1.5 !text-[11px]" onClick={rerun}>Retry</button>}
           />
         </div>

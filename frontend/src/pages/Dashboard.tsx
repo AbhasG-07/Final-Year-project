@@ -103,7 +103,7 @@ export default function Dashboard() {
                 <ShieldCheck size={13} className="text-olive" /> No fibre guessing
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Cpu size={13} className="text-lilac-deep" /> {config?.model ?? "Hosted model"}
+                <Cpu size={13} className="text-lilac-deep" /> Hosted multimodal model
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BookOpenCheck size={13} className="text-lilac-deep" /> {config?.ruleCount ?? "—"} declared rules
@@ -158,7 +158,7 @@ export default function Dashboard() {
         <div className="mb-6">
           <InfoNote tone="warm">
             <strong>No inference provider is configured.</strong> The application will not create placeholder
-            predictions. Set <code className="font-mono">FABRICSPEC_OPENCODE_API_KEY</code> and restart the backend.
+            predictions. Add a hosted inference provider key to the backend environment and restart the backend.
             <Link to="/system" className="ml-2 font-bold underline">Open system setup</Link>
           </InfoNote>
         </div>
@@ -172,7 +172,7 @@ export default function Dashboard() {
           {
             label: "Provider",
             value: provider?.configured ? (provider.fixture_mode ? "Fixture" : "Live") : "Offline",
-            hint: config?.model ?? "Not configured",
+            hint: provider?.fixture_mode ? "Fixture mode" : provider?.configured ? "Provider configured" : "Not configured",
           },
         ].map((metric) => (
           <div key={metric.label} className="panel px-5 py-4">
@@ -320,7 +320,7 @@ export default function Dashboard() {
             </div>
             <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
               This is a working demonstration. Per-class benchmark results are only reported when the
-              evaluation harness has actually been run, with the model ID and date recorded.
+              evaluation harness has actually been run, with the hosted-model configuration and date recorded.
             </p>
           </div>
           <Link to="/system" className="btn-secondary mt-4 w-fit !text-[11px]">
